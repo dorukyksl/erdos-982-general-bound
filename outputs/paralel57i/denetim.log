@@ -1,0 +1,8 @@
+I  | Kesirli uç farkları 1101/5000 57377/250000 133/50000 15177/400000
+II | Tamsayı payda ve Bernstein uçları 1101/5000 57377/250000 133/50000 15177/400000
+Açık ve kapalı kol hesabı 333396 16206750
+I  | Tamsayı uç işaretleri ve Y polinomunun Bernstein katsayıları geçti.
+II | Kesirli kök, ayıraç ve sonlu düzeltme işaretleri geçti.
+I  | Sekizli kutu sayıları [788, 3751, 6797, 1650, 1855] örtülen hacim 1/64
+II | İkili kutu sayıları [134, 663, 414, 1562, 2772] örtülen hacim 1/64
+Her iki yöntem de c=4141/10000 için tüm kutuları eledi.

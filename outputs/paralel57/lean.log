@@ -1,0 +1,22 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Numbers57.lean c59e1436a6d4810fe039f9d7a7c2b1a21597c3107865109ae20edf9d2a546af9
+'Check57.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.cutSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.displaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.baseCombined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.cutLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.bothCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.shortY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.shortX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.shortGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check57.circleCompression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid57.lean 433031183bd171334ea4f200f7fd79707b9f0010fe8dd4eb490f8b99a6e63d62
+'Grid57.allCells' depends on axioms: [propext]
+PASS

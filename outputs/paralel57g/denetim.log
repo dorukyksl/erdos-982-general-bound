@@ -1,0 +1,11 @@
+I  | Kotanjant, tam simgesel özdeşlikler
+   | Q = 10*t**2 + 3*t - 3    Q(209/500) = 31/25000
+   | N = -19838*t**2 + 3843*t + 1881    N(0) = 1881    N(209/500) = 2649911/125000
+   | Sınır üçgeninde 1/12 < h* < 9/100
+II | Kartezyen kenar ve yükseklik hesabı, yalnız kesirler
+   | Polinom özdeşliklerini belirleyen ızgara boyutu = 45
+   | Y uç işareti = 31/10000    X alt sınırı = 31/4
+   | X için V-1 katsayısı en az 1919/40000
+   | 14736354322503/50000000000000 < u* < 29472708645007/100000000000000
+   | 8945417290013/100000000000000 < h* < 4472708645007/50000000000000
+Her iki tam denetim geçti.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this release of the research note and its exact verification code."
+title: "A 0.4141 lower bound for pinned distances in convex polygons"
+authors:
+  - family-names: "Yüksel"
+    given-names: "Doruk"
+date-released: 2026-12-15
+version: "1.0"
+repository-code: "https://github.com/dorukyksl/erdos-982-general-bound"
