@@ -7,8 +7,8 @@ def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 for line in (root/'SHA256SUMS').read_text().splitlines():
     digest,item=line.split('  ',1)
     if sha(root/item)!=digest:raise ArithmeticError('File mismatch: '+item)
-for tag in ('','g','h','i','j'):
-    p=root/'outputs'/('paralel57'+tag)
+for folder in ('paralel57','paralel57g','paralel57h','paralel57i','paralel57j','paralel58'):
+    p=root/'outputs'/folder
     with tempfile.TemporaryDirectory() as work:
         for f in [*p.glob('*.py'),*p.glob('*.json')]:shutil.copyfile(f,Path(work)/f.name)
         data=subprocess.check_output([sys.executable,'-B','tekrar.py'],cwd=work)

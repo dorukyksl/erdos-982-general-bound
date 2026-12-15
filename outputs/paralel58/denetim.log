@@ -1,0 +1,6 @@
+I  | Tamsayı uç işaretleri ve iki kesim kaybı geçti.
+I | Tamsayı, sekizli bölme [392, 6953, 985, 9213, 2506] hacim 1/64
+II | Kesirli kök ve iki sonlu düzeltme işareti geçti.
+II | Kesirler, ikili bölme [100, 1337, 172, 105, 493, 3235, 5441] hacim 1/64
+Coefficient difference in percentage points 39/500 0.078
+Both exact box checks passed. PASS

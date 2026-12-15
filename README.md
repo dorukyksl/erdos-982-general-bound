@@ -1,25 +1,29 @@
-# A 0.4141 lower bound for pinned distances in convex polygons
+# A 0.41488 lower bound for pinned distances in convex polygons
 
 **Doruk Yüksel · 15 December 2026 · Research preprint for independent review**
 
 Let $P$ be any set of $n\ge3$ points in strictly convex position in the real Euclidean plane. Write $D_p$ for the number of distinct positive distances from $p$ to other points of $P$. The proposed bound is
 
 $$
-\boxed{\max_{p\in P}D_p\ \ge\ \left\lceil\frac{4141}{10000}n-\frac12\right\rceil.}
+\boxed{\max_{p\in P}D_p\ \ge\ \left\lceil\frac{41488}{100000}n-\frac12\right\rceil.}
 $$
 
-For example, the bound gives at least 414 distinct distances from some vertex of every convex 1,000-gon. The conjecture in [Erdős Problem #982](https://www.erdosproblems.com/982) asks for 500 in this example. The full problem remains open in this work.
+For example, the bound gives at least 415 distinct distances from some vertex of every convex 1,000-gon. The conjecture in [Erdős Problem #982](https://www.erdosproblems.com/982) asks for 500 in this example. The full problem remains open in this work.
 
 ## Proof and reproducibility
 
-**[Download the English preprint (PDF)](Yuksel-4141.pdf)** · [English proof](PROOF.md) · [Appendix A](BASE.md)
+**Version 1.1.** [New English addendum (PDF)](Yuksel-41488-Addendum.pdf) · [Proof of the 0.41488 bound](ADDENDUM.md) · [Shared arc lemma](SHARED.md)
+
+The addendum uses Sections 1–5 of the original preprint and introduces a bound on overlaps between two lists of distances. Two exact box calculations exclude the remaining conditions on all real parameter values. The respective calculations have 17,543 and 5,442 terminal boxes. See the [integer code](outputs/paralel58/tam.py), [rational code](outputs/paralel58/kesir.py) and [output](outputs/paralel58/denetim.log).
+
+**Version 1.0, coefficient 0.4141.** [Original preprint (PDF)](Yuksel-4141.pdf) · [English proof](PROOF.md) · [Appendix A](BASE.md)
 
 * [Main argument in Turkish](outputs/paralel57/ISPAT.md) and [the preliminary two-fifths bound in English](BASE.md).
 * [Geometric compression](outputs/paralel57g/ACI.md), [short-arm case](outputs/paralel57h/KORUMA.md), [nested sets](outputs/paralel57i/KESIM.md) and [assigning the chords](outputs/paralel57j/HAKEM.md).
 * [Four-variable certificate](outputs/paralel57/agac.json) and [a separate three-variable reduction](outputs/paralel57i/KUTU.md). The two calculations share geometric ingredients.
 * [Lean 4 tree calculation](outputs/paralel57/Grid57.lean), [selected real inequalities](outputs/paralel57/Numbers57.lean) and [compilation log](outputs/paralel57/lean.log).
 
-The proof counts the changes in the order of distances to outside targets along the boundary. Applying the count separately to two nested sets gives constraints on the same four real parameters. The certificate partitions the full parameter simplex into 202 closed pieces and checks 7,070 positive rational coefficients. No sampling of polygons is used to infer the bound.
+The version 1.0 proof counts the changes in the order of distances to outside targets along the boundary. Applying the count separately to two nested sets gives constraints on the same four real parameters. The certificate partitions the full parameter simplex into 202 closed pieces and checks 7,070 positive rational coefficients. No sampling of polygons is used to infer the bound.
 
 From the root of a clean checkout, using Python 3.9 or later and SymPy 1.13.1, run
 
@@ -39,11 +43,11 @@ To compile both Lean files, supply a built Mathlib checkout at revision fc4f59e5
 python3 -B outputs/paralel57/lean.py --mathlib /path/to/mathlib --bin /path/to/lean/bin
 ~~~
 
-**Scope.** The geometry and the interpretation of the certificate are written arguments. The Lean files check the finite tree computation and selected real inequalities. A formal proof from planar geometry to the stated theorem is still outstanding. Critical review, including attempts to break the geometric reduction, is invited.
+**Scope.** The geometry and the interpretation of the certificate are written arguments. The Lean files check the finite tree computation and selected real inequalities for version 1.0. The new addendum uses two exact Python checks. A formal proof from planar geometry to the stated theorem is still outstanding. Critical review, including attempts to break the geometric reduction, is invited.
 
 ## Context and disclosure
 
-The problem concerns the maximum at a single vertex. See [Nivasch, Pach, Pinchasi and Zerbib](https://arxiv.org/abs/1207.1266), [Kominers](https://scottkom.com/assets/articles/Kominers_Distinct_Distances_from_a_Vertex.pdf), and [Puniru's December 2026 note, Theorem 1.1](https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/01-General-Bounds/GeneralBounds.tex#L52-L59). The coefficient 0.4141 exceeds the 0.41 coefficient stated in that last uniform bound. Puniru's [separate large-order manuscript](https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/05-Large-Orders-Working-Paper/REVIEW.md) proposes a stronger asymptotic result. This proof does not rely on that manuscript. No priority claim or external peer review is implied.
+The problem concerns the maximum at a single vertex. See [Nivasch, Pach, Pinchasi and Zerbib](https://arxiv.org/abs/1207.1266), [Kominers](https://scottkom.com/assets/articles/Kominers_Distinct_Distances_from_a_Vertex.pdf), and [Puniru's December 2026 note, Theorem 1.1](https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/01-General-Bounds/GeneralBounds.tex#L52-L59). The coefficient 0.41488 exceeds the 0.41 coefficient stated in that last uniform bound. Puniru's [separate large-order manuscript](https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/05-Large-Orders-Working-Paper/REVIEW.md) proposes a stronger asymptotic result. This proof does not rely on that manuscript. No priority claim or external peer review is implied.
 
 Doruk Yüksel directed the investigation. OpenAI ChatGPT and Codex, including parallel agents, developed mathematical arguments, prepared text, implemented checks and assisted with internal review. The computations are reproducible. The human author does not claim independent personal verification of every step.
 
