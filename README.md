@@ -12,6 +12,8 @@ For example, the bound gives at least 414 distinct distances from some vertex of
 
 ## Proof and reproducibility
 
+**[Download the English preprint (PDF)](Yuksel-4141.pdf)** · [English proof](PROOF.md) · [Appendix A](BASE.md)
+
 * [Main argument in Turkish](outputs/paralel57/ISPAT.md) and [the preliminary two-fifths bound in English](BASE.md).
 * [Geometric compression](outputs/paralel57g/ACI.md), [short-arm case](outputs/paralel57h/KORUMA.md), [nested sets](outputs/paralel57i/KESIM.md) and [assigning the chords](outputs/paralel57j/HAKEM.md).
 * [Four-variable certificate](outputs/paralel57/agac.json) and [a separate three-variable reduction](outputs/paralel57i/KUTU.md). The two calculations share geometric ingredients.
