@@ -1,0 +1,20 @@
+Pinned41508.realBound (n : ℕ) (hn : 3 ≤ n) (p : Fin n → EuclideanSpace ℝ (Fin 2))
+  (convex :
+    (∀ (i j k : Fin n),
+        i < j →
+          j < k →
+            0 <
+              ((p j).ofLp 0 - (p i).ofLp 0) * ((p k).ofLp 1 - (p i).ofLp 1) -
+                ((p k).ofLp 0 - (p i).ofLp 0) * ((p j).ofLp 1 - (p i).ofLp 1)) ∨
+      ∀ (i j k : Fin n),
+        i < j →
+          j < k →
+            ((p j).ofLp 0 - (p i).ofLp 0) * ((p k).ofLp 1 - (p i).ofLp 1) -
+                ((p k).ofLp 0 - (p i).ofLp 0) * ((p j).ofLp 1 - (p i).ofLp 1) <
+              0) :
+  ∃ i, 41508 / 100000 * ↑n - 1 / 2 ≤ ↑{d | ∃ j, j ≠ i ∧ d = dist (p i) (p j)}.ncard
+Hull59.pinned (S : Finset (EuclideanSpace ℝ (Fin 2))) (hn : 3 ≤ S.card)
+  (convex : ∀ a ∈ S, a ∉ (convexHull ℝ) ↑(S.erase a)) :
+  ∃ a ∈ S, ⌈41508 / 100000 * ↑S.card - 1 / 2⌉₊ ≤ (Finset.image (dist a) (S.erase a)).card
+'Pinned41508.realBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hull59.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]

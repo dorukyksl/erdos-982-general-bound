@@ -1,0 +1,24 @@
+'Contact59.obtainThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact59.Three.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact59.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact59.firstCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact59.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact59.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact59.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Contact59.realBound (n : ℕ) (hn : 3 ≤ n) (p : Fin n → EuclideanSpace ℝ (Fin 2))
+  (convex :
+    (∀ (i j k : Fin n),
+        i < j →
+          j < k →
+            0 <
+              ((p j).ofLp 0 - (p i).ofLp 0) * ((p k).ofLp 1 - (p i).ofLp 1) -
+                ((p k).ofLp 0 - (p i).ofLp 0) * ((p j).ofLp 1 - (p i).ofLp 1)) ∨
+      ∀ (i j k : Fin n),
+        i < j →
+          j < k →
+            ((p j).ofLp 0 - (p i).ofLp 0) * ((p k).ofLp 1 - (p i).ofLp 1) -
+                ((p k).ofLp 0 - (p i).ofLp 0) * ((p j).ofLp 1 - (p i).ofLp 1) <
+              0) :
+  ∃ i, (17 - 2 * √6) / 30 * ↑n - 1 / 2 + √6 / 12 < ↑{d | ∃ j, j ≠ i ∧ d = dist (p i) (p j)}.ncard
+'Contact59.coordBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact59.realBound' depends on axioms: [propext, Classical.choice, Quot.sound]

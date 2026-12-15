@@ -1,0 +1,25 @@
+ArcDisk59.lean 841144eee489a901e5ad31b533d4c79333d7e4799c7d16afcbaa5a7dffa92840
+ArcTwin59.lean e35a95af907cc774113a24801847d3d66a5a8845447141a2c83faa9b729df198
+ArcContact59.lean 60495732cc8f21d751db33675af6b75a83eebf0296606092fce557ae81f7a9c0
+ArcBudget59.lean 68c67226a9319763a992141a0185fd61f394fb2859d57af6261660b721352636
+ArcLevel59.lean dfce8030f3cdd700e7ec40a404de045bc8117b710bbcae9d478ca59be39a8340
+ArcAttach59.lean 9bc842e6f11297eaacf5c194a142c50b589bb81eef20bc25a11ea806687a97b7
+ArcCommon59.lean d28f7a6e008af18c4c0e4b85926c763831f6b3924d85db2f251acaa205f35662
+ShortPairs59.lean 1011e880d886bfa17de463f6d8a2b90e2de72b8a46392baf0f5eca9709de8f63
+ShortGains59.lean f61876157a84ddbadcadea7daca872ee702689b2923a96618a1e0c686aa57a14
+Exposed59.lean 5dda0353b81fbf0b7766e65173e888af3ca57628523809595b0d688443be3897
+ExposedBound59.lean 974971f55f13752e0f6d83e4ee92c686d613b3b16b34b81871837b3ff6d88b70
+Hull59.lean 58204219f08791758e0dda9de6399c2bc6bba805d23949764f5ac7079d982db2
+Hull59.pinned export 7ed70be3b932e44d51793cbb05167682b6703543f0a518649e4d4dbe25ac42c3
+leanchecker Lean default kernel accepts the solution
+lean4lean [anonymous]:thmDecl cell243._proof_1_1: lean4lean took 1704
+[anonymous]:thmDecl cell240._proof_1_1: lean4lean took 1509
+[anonymous]:thmDecl cell248._proof_1_1: lean4lean took 1084
+[anonymous]:thmDecl cell217._proof_1_1: lean4lean took 1613
+[anonymous]:thmDecl cell156._proof_1_1: lean4lean took 1299
+[anonymous]:thmDecl cell149._proof_1_1: lean4lean took 1333
+[anonymous]:thmDecl cell211._proof_1_1: lean4lean took 1286
+[anonymous]:thmDecl cell216._proof_1_1: lean4lean took 1177
+checked 30096 declarations
+Nanoda Checked 31729 declarations with no errors
+PASS

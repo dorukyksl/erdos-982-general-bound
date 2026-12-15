@@ -1,0 +1,119 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Leaves 10907 depth 26 volume 1/64
+First six levels [(6, 27032), (6, 393782), (6, 32537), (6, 177868), (6, 105937), (6, 67134)]
+
+Leaves by test [156, 1533, 3, 366, 3014, 5835] total 10907 max depth 26 volume 1/64
+PASS
+
+10907 257 256
+
+Built Bisector59
+Built BlockGains
+Built Integer59
+Built OutsideRows
+Built Chunk1
+Built Chunk0
+Built Chunk2
+Built Chunk3
+Built Chunk4
+Built Chunk5
+Built Chunk6
+Built Chunk7
+Built Rank59
+Built All59
+Built Joint59
+Built Real59
+Built Scale59
+Built Arm59
+Built SideCast59
+Built Sides59
+Built Short59
+Built TwoLevels
+Built Trial59
+Built Bridge59
+Built CastTrial59
+Built Forward59
+Built Join59
+Built Radius59
+Built RadiusMetric
+Built Back59
+Built Limit59
+Built Block59
+Built Cut59
+Built Box59
+Built Model59
+Built LinkGains
+Built Cover59
+Built AssignMetric
+Built Extract59
+Built AssignRows
+Built RadiusBounds
+Built AssignExtra
+Built Rotate59
+Built Any59
+Built AssignCross
+Built Weights59
+Built ArcDisk59
+Built WeightCast59
+Built ArcTwin59
+Built Closed59
+Built Bound46
+Built ArcBudget59
+Built LongGeometry
+Built Select59
+Built LongContact
+Built Center59
+Built Guard59
+Built ArcLevel59
+Built Orbit59
+Built ShortPairs59
+Built ShortBlock59
+Built ArcContact59
+Built ShortOutside59
+Built Finite59
+Built ArcAttach59
+Built XChart59
+Built Main59
+Built ShortSide59
+Built ArcCommon59
+Built Metric59
+Built ShortTwin59
+Built Standard59
+Built Choice59
+Built ShortGains59
+Built Depth59
+Built ShortEnd59
+Built RealLong59
+Built Pinned41508
+Contact59.realBound propext, Classical.choice, Quot.sound
+Pinned41508.realBound propext, Classical.choice, Quot.sound
+Pinned41508.bound propext, Classical.choice, Quot.sound
+ArcDisk59.Twin.longImpossible propext, Classical.choice, Quot.sound
+ShortBlock59.impossible propext, Classical.choice, Quot.sound
+Scale59.noLongModel propext, Classical.choice, Quot.sound
+allBoxes propext, Classical.choice, Quot.sound
+Short59.short_from_raw propext, Classical.choice, Quot.sound
+Pinned41508.realBound (n : ℕ) (hn : 3 ≤ n) (p : Fin n → EuclideanSpace ℝ (Fin 2))
+  (convex :
+    (∀ (i j k : Fin n),
+        i < j →
+          j < k →
+            0 <
+              ((p j).ofLp 0 - (p i).ofLp 0) * ((p k).ofLp 1 - (p i).ofLp 1) -
+                ((p k).ofLp 0 - (p i).ofLp 0) * ((p j).ofLp 1 - (p i).ofLp 1)) ∨
+      ∀ (i j k : Fin n),
+        i < j →
+          j < k →
+            ((p j).ofLp 0 - (p i).ofLp 0) * ((p k).ofLp 1 - (p i).ofLp 1) -
+                ((p k).ofLp 0 - (p i).ofLp 0) * ((p j).ofLp 1 - (p i).ofLp 1) <
+              0) :
+  ∃ i, 41508 / 100000 * ↑n - 1 / 2 ≤ ↑{d | ∃ j, j ≠ i ∧ d = dist (p i) (p j)}.ncard
+'Pinned41508.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pinned41508.coordTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pinned41508.realBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Modules 78 distinct printed names 419
+Pinned41508.realBound
+Lean default kernel accepts the solution
+checked 22375 declarations
+Checked 23752 declarations with no errors
+PASS. Pinned41508.realBound checked from the real Euclidean statement.

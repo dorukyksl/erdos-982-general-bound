@@ -2,7 +2,7 @@
 
 **Doruk Yüksel · 15 December 2026 · Research preprint for independent review**
 
-Let $P$ be any set of $n\ge3$ points in strictly convex position in the real Euclidean plane. Write $D_p$ for the number of distinct positive distances from $p$ to other points of $P$. The proposed bound is
+Let $P$ be any set of $n\ge3$ points in strictly convex position in the real Euclidean plane. Write $D_p$ for the number of distinct positive distances from $p$ to other points of $P$. The following bound is proved in Lean 4.
 
 $$
 \boxed{\max_{p\in P}D_p\ \ge\ \left\lceil\frac{41508}{100000}n-\frac12\right\rceil.}
@@ -10,15 +10,24 @@ $$
 
 For example, the bound gives at least 415 distinct distances from some vertex of every convex 1,000-gon. The conjecture in [Erdős Problem #982](https://www.erdosproblems.com/982) asks for 500 in this example. The full problem remains open in this work.
 
-[Publication times and signed receipts](timestamps/README.md) · [Full Lean proof of the separate 0.4032 bound](https://github.com/dorukyksl/erdos-982-lean/tree/d7f19e7df105cce5c71bdb3184244441ff016d75)
+[Publication times and signed receipts](timestamps/README.md) · [Formal proof of 0.41508](https://github.com/dorukyksl/erdos-982-lean/tree/192b3ab9886000a32c1420cd569696627e0f17a3)
 
-## Proof and reproducibility
+## Version 1.3 · Full formalization
 
-**Version 1.2.** [New proof and short case (PDF)](Yuksel-41508-Outside.pdf) · [Proof of the 0.41508 bound](OUTSIDE.md) · [Short case](SHORT.md)
+[Unified preprint (PDF)](Yuksel-41508-Verification.pdf) · [LaTeX source](paper.tex) · [Two statements](https://github.com/dorukyksl/erdos-982-lean/blob/192b3ab9886000a32c1420cd569696627e0f17a3/Challenge.lean) · [Solution](https://github.com/dorukyksl/erdos-982-lean/blob/192b3ab9886000a32c1420cd569696627e0f17a3/Solution.lean) · [Lean release](https://github.com/dorukyksl/erdos-982-lean/releases/tag/v1.1)
+
+* **Hull59.pinned** applies to an unordered finite set in the ordinary real Euclidean plane. Each point lies outside the convex hull of all other points. The conclusion uses the natural-number ceiling and counts the finite image of the distance map.
+* **Pinned41508.realBound** takes the vertices in clockwise or counterclockwise order with strict determinant signs. Its proof includes the geometric reduction and a Lean certificate covering all remaining real parameters with 10,907 terminal boxes. There is no unproved reduction hypothesis in either theorem.
+* [Appendix B](appendixB/PROOF.md) gives a shorter lower bound with coefficient $(17-2\sqrt6)/30$. The [formal proof](appendixB/Metric59.lean) uses [Main59](appendixB/Main59.lean) and the first part of the linked Lean repository. For this optional check, copy both files to the root of the pinned Lean checkout, build the project, then run `lake env lean -o Main59.olean Main59.lean` followed by `lake env lean Metric59.lean`.
+* The [verification record](verification/README.md) describes the checks. The Lean source code in the separate repository is licensed under CC BY-NC-SA 4.0. No new licence is granted for the manuscripts.
+
+## Earlier versions and reproduction
+
+**Version 1.2.** [Written proof and short case (PDF)](Yuksel-41508-Outside.pdf) · [Proof of the 0.41508 bound](OUTSIDE.md) · [Short case](SHORT.md)
 
 Vertices near one support force extra equalities among the outside targets of the other supports. The two counts at these supports remain separate. The short case uses eight quadratic comparisons, checked by [symbolic calculation](outputs/paralel58g/ilk.py) and [rational elimination](outputs/paralel58g/ikinci.py). For the other case, [integer](outputs/paralel58son/tam.py) and [rational](outputs/paralel58son/kesir.py) calculations cover the real parameter region in 23,535 and 7,025 terminal boxes. See the [run log](outputs/paralel58son/denetim.log), [selected real inequalities in Lean 4](outputs/paralel58son/Outside58.lean) and [Lean log](outputs/paralel58son/lean.log).
 
-**Version 1.1.** [New English addendum (PDF)](Yuksel-41488-Addendum.pdf) · [Proof of the 0.41488 bound](ADDENDUM.md) · [Shared arc lemma](SHARED.md)
+**Version 1.1.** [English addendum (PDF)](Yuksel-41488-Addendum.pdf) · [Proof of the 0.41488 bound](ADDENDUM.md) · [Shared arc lemma](SHARED.md)
 
 The addendum uses Sections 1–5 of the original preprint and introduces a bound on overlaps between two lists of distances. Two exact box calculations exclude the remaining conditions on all real parameter values. The respective calculations have 17,543 and 5,442 terminal boxes. See the [integer code](outputs/paralel58/tam.py), [rational code](outputs/paralel58/kesir.py) and [output](outputs/paralel58/denetim.log).
 
@@ -43,14 +52,14 @@ For the integer calculation alone, using Lean 4.36.0, run
 lean -j2 outputs/paralel57/Grid57.lean
 ~~~
 
-To compile all included Lean files, supply a built Mathlib checkout at revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and the Lean 4.36.0 binary directory.
+To compile the two earlier arithmetic checks, supply a built Mathlib checkout at revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and the Lean 4.36.0 binary directory.
 
 ~~~sh
 python3 -B outputs/paralel57/lean.py --mathlib /path/to/mathlib --bin /path/to/lean/bin
 python3 -B outputs/paralel58son/lean.py --mathlib /path/to/mathlib --bin /path/to/lean/bin
 ~~~
 
-**Scope.** The geometry and the interpretation of the certificate are written arguments. The Lean files check the finite tree computation and selected real inequalities for version 1.0, and 13 real inequalities and identities for version 1.2. The new interval computations use exact Python arithmetic. A formal proof from planar geometry to the stated theorem is still outstanding. Critical review, including attempts to break the geometric reduction, is invited.
+**Scope.** The Python programs in this repository reproduce the earlier exact arithmetic checks. For the complete geometric proof, see the linked Lean repository. Kernel acceptance concerns the stated propositions. No claim is made here of peer review, priority or the conjectured half bound.
 
 ## Context and disclosure
 

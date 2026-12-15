@@ -1,0 +1,902 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,geometry,amsmath,amssymb,xcolor,microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm}
+\definecolor{teal}{HTML}{035F66}
+\hypersetup{pdftitle={Pinned distances in convex polygons through three contact points},pdfauthor={Doruk Yüksel}}
+\pagestyle{plain}
+\pdfstringdefDisableCommands{\def\S{Section}}
+\setlength{\footskip}{30pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000 \widowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+{\sffamily\small\bfseries\color{teal} ERD\H OS PROBLEM 982 \quad / \quad RESEARCH PREPRINT \quad / \quad V1.3\par}
+\vspace{6pt}
+{\LARGE\bfseries Pinned distances in convex polygons\\[3pt] through three contact points\par}
+\vspace{6pt}
+{\large Doruk Yüksel}\hfill 15 December 2026\par
+{\color{teal}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Abstract.} For $n\ge3$ points in strictly convex position in the real Euclidean plane, let $K$ be the maximum number of distinct distances from a vertex to the other vertices. We prove in Lean 4 that
+\[
+\boxed{K\ge\left\lceil0.41508n-\tfrac12\right\rceil.}
+\]
+Short distances at a vertex near one contact of a smallest enclosing disk force equal distances in the outside lists for the other two contacts. We use this joint restriction, together with a bound on the number of repeated entries across two lists. The final real inequalities are checked by an exhaustive subdivision. The formal theorem covers the geometry and all arithmetic. It is also proved for unordered finite sets using the usual convex hull.
+
+\textbf{A shorter consequence of the contact count.} The accompanying Lean 4 proof establishes, from the Euclidean coordinates and cyclic orientation alone,
+\[
+K>\frac{17-2\sqrt6}{30}n-\frac12+\frac{\sqrt6}{12}.
+\]
+This smaller coefficient is approximately $0.40336735$. Section 10 describes the formal proof of the stronger bound and the precise hypotheses in the two Lean statements.
+
+\textbf{The problem.} For the vertex set $\mathcal P$ write
+\[
+D_p=\big|\{|py|:y\in\mathcal P,\ y\ne p\}\big|,\qquad K=\max_{p\in\mathcal P}D_p .
+\]
+\href{https://www.erdosproblems.com/982}{Erdős Problem 982} asks for $K\ge\lfloor n/2\rfloor$. The regular polygon attains equality. This question remains open in the present work.
+
+\textbf{Outline.} Sections 1--3 count intersections of perpendicular bisectors with the polygon. Section 4 handles one configuration of the contacts. Sections 5--7 treat the alternative by relating the two views of a common arc. Sections 8--9 use two nested sets of vertices at the largest angle and rule out the remaining real parameters. Appendix A gives the preliminary two-fifths bound. Appendix B proves the smaller bound in ordinary mathematical notation.
+
+\textbf{Provenance.} This paper consolidates the earlier preprint and two addenda. The author directed the project. OpenAI ChatGPT and Codex, including parallel agents, made substantial contributions to the mathematics, formal proofs, code, tests and writing. Independent mathematical review is invited.
+\clearpage
+\section*{\textcolor{teal}{1}\quad The contact triangle}
+
+Put $c=0.41508$, $\nu=1/n$ and $y_+=\max(y,0)$. Terminating decimals are exact. A triangle gives $K\ge1$. For $4\le n\le34$, Appendix A suffices by direct integer comparison. For $n\le33$ use $33(c-2/5)<1/2$, and for $n=34$ use $\lceil 2n/5\rceil=14$. Assume for a contradiction that
+\begin{equation*}
+n\ge35,\qquad 2n/5\le K<cn-1/2. \tag{1}
+\end{equation*}
+The center of the smallest enclosing disk lies in the convex hull of the vertices on its circle. Otherwise moving the center slightly toward the nearest point of that hull decreases the distances to all contacts, while the finitely many remaining distances stay below the old radius.
+
+If two contacts are antipodal, consider either boundary path between them. Each intermediate vertex sees the diameter under an angle of at least $\pi/2$. For any three vertices in order on the path, the angle at the middle one is at least this large, by the order of the rays there. Distances from one endpoint along the path therefore increase strictly. The longer path has at least $n/2$ edges, contradicting (1).
+
+In the absence of an antipodal pair, triangulate the convex hull of the contacts. The center of the disk lies on no chord joining contacts. Hence a triangle of contacts contains it in its interior and is acute. After selecting this triangle, label its vertices $X,Y,Z$ in order of decreasing angle, using the same letters for the angles. In particular $X\ge Y\ge Z$, $X\ge\pi/3$, and $Y>\pi/4$. We call these three vertices supports.
+
+For a permutation $P,R,S$ of the supports, the arc $PR$ is the polygonal boundary path from $P$ to $R$ avoiding $S$. An intermediate vertex $y$ lies in the disk on the opposite side of $PR$ from $S$, so $\angle PyR\ge\pi-S>\pi/2$ by the inscribed angle theorem. Indeed, extend $Py$ to the circle and use the exterior angle theorem if $y$ is interior to the disk. For any three vertices in order on this arc the middle angle contains the angle subtended there by $PR$. Thus, from any vertex on the arc, distances along the arc in either fixed direction strictly increase.
+
+Write $b_P$ for the altitude from $P$ in the triangle. A vertex $y$ is \textbf{near} $P$ if $|Py|<b_P$, and \textbf{outside} for $P$ otherwise. It is \textbf{exclusive} to $P$ if it is near $P$ alone. The supports themselves are exclusive. An intermediate vertex $y$ of $PR$ is outside for $S$ because $PR$ separates $y$ from $S$. It is near at least one of $P,R$, since
+\begin{equation*}
+|Py|^2+|Ry|^2<|PR|^2<b_P^2+b_R^2.
+\end{equation*}
+Here $\sin^2P+\sin^2R=1+\cos S\cos(P-R)>1$. Thus every vertex is near either one or two supports. On each of the two arcs starting at $P$, called its arms, the near vertices form an initial segment and its exclusive vertices form a possibly shorter initial segment, by strict monotonicity from both ends.
+
+\section*{\textcolor{teal}{2}\quad Counting intersections for a pair of outside targets}
+
+Fix a support $P$. Let $t_1,t_2$ count near vertices on its two arms, excluding $P$. Write
+\begin{equation*}
+h=1+t_1+t_2,\qquad H=h/n,\qquad b=n-h,\qquad
+\delta=(t_1-t_2)/n.
+\end{equation*}
+We use subscripts on $h,H$ to indicate the support when necessary. In particular $b\ge2$, and $h\le 2K+1$ by monotonicity. A row is the list of distances from a single vertex. At a near vertex $p$ write $a_p$ for the number of distinct distances to the $b$ outside targets. On an arm with $T$ near vertices, write $p_0=P,p_1,\ldots,p_T$ in order. Then
+\begin{equation*}
+a_P\le K-\max(t_1,t_2),\qquad a_{p_i}\le K-(T-i).
+\tag{2}
+\end{equation*}
+For $i>0$, any later near vertex $y$ on that arm and any outside target $z$ occur in cyclic order $P,p_i,y,z$, up to reversal. The crossing diagonals give $|Py|+|p_i z|>|Pz|+|p_i y|$. Since $|Py|<|Pz|$, the $T-i$ distinct forward distances to near vertices are shorter than every outside distance. The assertion for $P$ follows directly.
+
+List the outside vertices $x_1,\ldots,x_b$ consecutively around the boundary. For $i<j$, the perpendicular bisector of $x_ix_j$ meets each open boundary path between $x_i$ and $x_j$ exactly once. It separates the endpoints strictly and cuts the convex polygon in a segment through its interior. Count only the intersection on the path containing the near vertices. It is either an equality at a vertex or a strict reversal of distance order across an edge, because the difference of squared distances is affine. Thus the following contributions together cannot exceed $\binom b2$.
+
+\begin{enumerate}
+\item At a near vertex $p$ there are at least $(b-a_p)_++(b-2a_p)_+$ equal pairs. A class of size $j$ contributes $\binom j2\ge(j-1)_++(j-2)_+$. Summing each of the two terms separately gives the assertion.
+\item Across an edge joining consecutive near vertices $p,p'$ there are at least $(b+1-a_p-a_{p'})_+$ strict reversals. Rank the distinct outside distances in each row. The rank pairs of the targets are distinct, since two points with both distances equal would be mirror images in the line of the edge, while all targets lie on one open side. Mark one target of each reversal and remove all marked targets. The remaining rank pairs are totally ordered coordinatewise, hence have distinct coordinate sums. There are at most $a_p+a_{p'}-1$ such sums.
+\item At $x_i$ count equal pairs among the later outside vertices and separately among the earlier ones. This gives at least $(b-i-K)_++(i-1-K)_+$ pairs. In either case $x_i$ lies on the path selected for those two targets. With $s_b=(b-K)_+$ these contributions sum to $s_b(s_b-1)$. This uses the integrality of $K$.
+\end{enumerate}
+
+A given pair can appear at most once across the three counts. Two appearances would place its unique intersection on the selected path at different locations.
+
+\subsection*{2.1. A bound for the number of near vertices}
+
+Suppose $b<2K$. On an arm of length $T$ in the near set let $f_j(s)=(b-j(K-T+s))_+$ for $j=1,2$. By (2) we can use half the contribution of the support for each arm. At level one the arm gives at least
+\begin{equation*}
+\frac12 f_1(0)+\sum_{i=1}^{T} f_1(i)
+\ \ge\ \int_0^T f_1(s)\,ds+\frac12f_1(T)
+=\frac{(b-K+T)_+^2-s_b^2+s_b}{2}.
+\end{equation*}
+The inequality follows from the trapezoid bound for a convex function. At level two, on the unit interval ending at $i$, the right vertex supplies at least $f_2(i)$ and the open edge at least $f_2(i-1)$ by (2). Their sum is at least twice the integral over that interval. Here we may discard the support's level-two term. Summing gives $2\int_0^T f_2=(b-2K+2T)_+^2/2$ because $b<2K$. Adding the outside centers cancels $-s_b^2+s_b$ from the two arms. Consequently
+\begin{equation*}
+\frac12\sum_{i=1}^2\big[(b-K+t_i)_+^2+(b-2K+2t_i)_+^2\big]\le\binom b2 .
+\tag{3}
+\end{equation*}
+For use in two cases let $\kappa$ be any coefficient used below with $K<\kappa n-1/2$ and $\kappa<1/2$. Set
+\begin{equation*}
+B_\kappa(H)=(1-\kappa-H/2)^2+(1-2\kappa)^2-(1-H)^2/2 .
+\end{equation*}
+The two level-one bases $b-K+t_i=n-1-K-t_{3-i}$ are positive. Even after replacing $K$ by $\kappa n-1/2$, they exceed $(1-2\kappa)n$ since $t_{3-i}\le K$. Dividing these new bases by $n$ gives $1-\kappa-H/2\pm\delta/2$. The two other normalized bases are $1-2\kappa\pm\delta$. For $a>0$ the average of $(a\pm\delta)_+^2$ is at least $a^2+\delta^2/2$, and equals $a^2+\delta^2$ when $|\delta|\le a$. Thus (3) implies
+\begin{equation*}
+0\ge B_\kappa(H)+(1-H)\nu/2+\frac34\delta^2 .
+\tag{4}
+\end{equation*}
+One may replace $3/4$ by $5/4$ if $|\delta|\le1-2\kappa$.
+
+\subsection*{2.2. Additional distances in the backward direction}
+
+Suppose also $b>K$. Assume that in the first $v$ positions on one arm, all backward distances along the arm, including the distance to the support, are shorter than all outside distances. This holds whenever $|Pp_i|<b_P/2$ there, by monotonicity and the triangle inequality. These rows have $a_{p_i}\le K-\max(i,T-i)$. With
+\begin{equation*}
+V=(v-T/2)_+/n,\qquad A=(b-2K+T)/(2n),
+\end{equation*}
+we may add the following amount to the right side of (4), including its strengthened version,
+\begin{equation*}
+V^2+2\big[(A+V)_+^2+(A-V)_+^2-2A_+^2\big]
+\ \ge\ V^2+2\min\{V,(A+V)_+\}^2 .
+\tag{5}
+\end{equation*}
+Indeed $b>K$ allows a level-one gain of $\sum_{i=1}^{v}(2i-T)_+\ge(v-T/2)_+^2$ before normalization. At level two use $M(s)=\max(s,T-s)$ on $[0,v]$ and $M(s)=T-s$ on $[v,T]$, taking the appropriate one-sided value at $v$ for each interval. For $f(s)=(b-2K+2M(s))_+$ the right vertex gives at least $f(i)$ and the edge at least $f(i-1)$ since $M(i)\ge M(i-1)-1$ on that unit interval. Each piece is convex. Relative to the integral used in (3), the gain after normalization is
+\begin{equation*}
+4\int_0^V\big[(A+y)_+-(A-y)_+\big]\,dy
+=2\big[(A+V)_+^2+(A-V)_+^2-2A_+^2\big].
+\end{equation*}
+The last inequality in (5) follows by considering $A\le0$, $0<A<V$ and $A\ge V$. We will also use just the first gain $V^2$.
+
+\section*{\textcolor{teal}{3}\quad Counting rows in a block at the largest angle}
+
+Here $P=X$, $h=h_X$, $H=H_X$, and the arms are $XY,XZ$ in that order. Write $r_y=|Xy|$. The vertices exclusive to $X$ form a block $\mathcal U$ of size $u=1+v_1+v_2$, where $v_i$ is the number on arm $i$ excluding $X$. Put $U=u/n$. Define a second block
+\begin{equation*}
+\mathcal V=\{y:r_y<b_X/3\}.
+\end{equation*}
+We first show $\mathcal U\subseteq\mathcal V$. For an intermediate vertex $y$ exclusive to $X$ on arm $XR$, let $S$ be the other support and scale $|XR|=1$. Then $|Ry|\ge\sin X$, and the angle bound of \S{}1 gives
+\begin{equation*}
+1\ge r_y^2+|Ry|^2+2r_y|Ry|\cos S,\qquad
+r_y<\frac{\cos^2 X}{2\sin X\cos S}\le\frac{\cos X}{2\sin X}.
+\end{equation*}
+Since $\pi/2<X+S\le 2X<\pi$, we have $b_X=\sin R=\sin(X+S)\ge2\sin X\cos X$. Hence $r_y<b_X/(4\sin^2 X)\le b_X/3$.
+
+\subsection*{3.1. Assigning the chords}
+
+Consider any block consisting of $X$ and initial segments of both arms contained in $\mathcal V$. We claim that every chord of the block can be assigned to one endpoint so that lengths assigned to each vertex are distinct. All same-arm chords, including those incident to $X$, will be assigned to the endpoint farther from $X$. These backward distances are already distinct in each row. Also, every internal chord is shorter than $2b_X/3$, whereas every distance from a block vertex to an outside target exceeds $2b_X/3$.
+
+To prove the claim, take $y,p$ on opposite arms $XR,XS$ with $y,p\ne X$, and let $d=|yp|$. Put the origin at $X$ and the ray $XR$ on the positive horizontal axis. Reflect if necessary so that the ray $XS$ has argument $X$. Write
+\begin{equation*}
+\arg y=-\delta_y,\qquad \arg p=\theta=X+\beta,\qquad
+\psi=\angle yRX,\qquad \omega=\angle pSX.
+\end{equation*}
+The four angles $\delta_y,\beta,\psi,\omega$ are positive. Since $|Ry|>|XR|-b_X/3\ge2b_X/3>r_y$, we have $\psi\le\delta_y$, and likewise $\omega\le\beta$. The arc angle bounds give $\delta_y+\psi\le S$ and $\beta+\omega\le R$. In particular $\theta+\delta_y<\pi$ by strict convexity at $X$.
+
+\textbf{First case, $d\le r_y$.} The cosine law gives $\alpha=\theta+\delta_y<\pi/2$ and $\rho=r_p/r_y\le 2\cos\alpha$. For another vertex $z$ on $XR$ let $e$ be the unit vector directed from $z$ to $y$ if $z$ is earlier, and from $y$ to $z$ if $z$ is later. The order of rays at $y$ gives $-\delta_y\le\gamma=\arg e\le\psi$. In fact, the directions of the chords oriented forward through $y$ lie between the directions from $X$ to $y$ and from $y$ to $R$. Thus $0<\theta-\gamma<\pi/2$ and
+\begin{equation*}
+\frac{(y-p)\cdot e}{r_y}
+=\cos(\delta_y+\gamma)-\rho\cos(\theta-\gamma)
+\ge-\cos(2\theta+\delta_y-\gamma)>\frac12 .
+\end{equation*}
+Indeed $2\theta+\delta_y-\gamma$ lies between $2\theta>2\pi/3$ and $2\alpha<\pi$. For earlier $z$ we have $|yz|\le r_y$, so expanding the square gives $|zp|<d$. For later $z$ it gives $|zp|>d$. Taking $z=X$ shows $r_p<d$. Assign the chord to $p$. If $d\le r_p$, interchange the arms in this argument.
+
+\textbf{Second case, $d>\max(r_y,r_p)$.} Suppose there are later vertices $y',p'$ on the respective arms such that $|py'|=|yp'|=d$. Write $\arg(y'-y)=\gamma$ and $\arg(p'-p)=X-\eta$. Convexity yields
+\begin{equation*}
+-\delta_y<\gamma\le\psi,\qquad -\beta<\eta\le\omega,\qquad
+\gamma+\eta\le\psi+\omega\le(R+S)/2\le X .
+\end{equation*}
+Expanding the equal squared distances gives
+\begin{equation*}
+\begin{aligned}
+r_p\cos(X+\beta-\gamma)&>r_y\cos(\delta_y+\gamma),\\
+r_y\cos(X+\delta_y-\eta)&>r_p\cos(\beta+\eta).
+\end{aligned}
+\end{equation*}
+The inequalities are strict because the squared lengths of $y'-y$ and $p'-p$ are positive. All four angles lie in $(0,\pi)$. Since $\gamma+\eta\le X$, each angle on the left is at least the angle on the right in the other line. Adding the two inequalities gives a contradiction. Assign the chord to an endpoint for which no later opposite vertex realizes $d$.
+
+In both cases an assigned cross-arm length exceeds the radius of the receiving vertex and uses the last occurrence of that length on the opposite arm. Thus it coincides with neither a backward distance nor another assigned cross-arm length in that row. This proves the claim without any further bound on the radii in $\mathcal V$.
+
+\subsection*{3.2. Replacing some rows by their forward distances}
+
+Let the block have size $m=1+a_1+a_2$ with $a_i$ noncentral vertices on arm $i$. Here the integers $a_1,a_2$ are arm counts, distinct from the notation $a_p$ for the outside distance count at a vertex. Write $L_m$ for the sum over block vertices of the numbers of distinct positive distances absent from the outside targets in their own rows. Each row on arm $i$ other than $X$ may have $m_i$ further distinct such lengths disjoint from its assigned lengths. We may always take $m_i=0$.
+
+The assignment gives $\binom m2$ entries in total. The row at $X$ has no assigned chord and gives at least $(h-1)/2$ further entries. In the first $k_i\le a_i$ noncentral rows of each arm discard all entries and take only the $t_i-j$ forward distances at position $j$. This removes $k_i(k_i+1)/2$ backward entries and $k_i m_i$ further entries per arm. At most $k_1a_2+k_2a_1-k_1k_2$ cross-arm chords have an endpoint among the replaced rows. Therefore
+\begin{equation*}
+\begin{aligned}
+L_m\ge{}& (m^2+h-m-1)/2+a_1m_1+a_2m_2\\
+&+k_1(t_1-m_1-a_2-k_1-1)\\
+&+k_2(t_2-m_2-a_1-k_2-1)+k_1k_2 .
+\end{aligned}
+\tag{6}
+\end{equation*}
+A useful consequence takes $m_1=m_2=0$. Let $j_i=t_i-a_i$, $j=j_1+j_2=h-m$, and suppose $j<m$. Put $k=\lfloor(j-1)_+/2\rfloor$ and $k_i=\min(k,a_i)$. At most one arm is shortened since $2k\le m-1$. If neither is shortened, the last two lines of (6) equal $k(j-k-2)\ge j^2/4-j$, by checking the two parities and $j=0$. If $a_1<k$ the loss is $(k-a_1)(j_1-a_2-1)$. Write $J$ for the positive part of this loss, using the symmetric formula when $a_2<k$, and $J=0$ when neither arm is shortened. The two factors of a positive loss sum to $k+j_1-m\le3j/2-m$ in the first case, and similarly in the second. Hence
+\begin{equation*}
+L_m\ge (m^2+h-m-1)/2+j^2/4-j-J,\qquad
+J\le(3j/2-m)_+^2/4.
+\tag{7}
+\end{equation*}
+\subsection*{3.3. The inequality for one block}
+
+Suppose $b>\kappa n$ with $K<\kappa n-1/2$. In the block use $2b-3a_p$ equal pairs as a lower bound in each row, and $b+1-a_p-a_{p'}$ strict reversals on each internal edge, as in \S{}2. With $a_{\rm first},a_{\rm last}$ the two end counts, these lower bounds sum to
+\begin{equation*}
+2mb-3\sum a_p+(m-1)(b+1)-2\sum a_p+a_{\rm first}+a_{\rm last}.
+\end{equation*}
+Since $\sum a_p\le mK-L_m$ over the block and both end counts are at least one, the total is at least $3mb-5m(\kappa n-1/2)+5L_m-b+m+1$. This also holds for a single row, counting that row twice as an end.
+
+On the remaining $j_i$ rows of arm $i$, level one alone gives at least $j_i(b-K)+\binom{j_i}2$ by (2). The outside rows supply $(b-K)(b-K-1)\ge(b-\kappa n)^2-1/4$. We obtain
+\begin{equation*}
+\begin{aligned}
+\binom b2\ge{}& 3mb-5m(\kappa n-1/2)+5L_m-b+m+1\\
+&+j(b-\kappa n)+[j^2+(j_1-j_2)^2]/4+ (b-\kappa n)^2-1/4.
+\end{aligned}
+\tag{8}
+\end{equation*}
+This does not require $b<2K$. Write $S=m/n$, $d=H-S=j/n$, $a_\kappa=2-3\kappa$, $b_\kappa=\kappa^2-2\kappa+1/2$. For any lower bound $L_m\ge(m^2+h-m-1)/2+G$, expansion of (8) gives
+\begin{equation*}
+\begin{aligned}
+0\ge{}& n^2[b_\kappa+a_\kappa S+(\kappa-3S)d-d^2/4]+(j_1-j_2)^2/4\\
+&+n(4S+3d-1/2)-7/4+5G .
+\end{aligned}
+\tag{9}
+\end{equation*}
+We apply (9) separately to each block. It would be invalid to add the two counts of intersections against one common upper bound.
+
+
+\section*{\textcolor{teal}{4}\quad The short case}
+In this section every vertex exclusive to $Y$ on the arc $YZ$ is assumed to lie strictly within radius $b_Y/2$ of $Y$. We will derive a contradiction under (1). The notation $L,M,d_1,d_2,z$ is local to this section.
+\subsection*{4.1. Notation and preliminary bounds}
+
+Use the following constants.
+\begin{equation*}
+c=0.41508,\qquad x=0.41414,\qquad L=0.235,\qquad M=0.24,\qquad \nu=1/n.
+\end{equation*}
+
+Let $P=H_X$, $H=H_Y$ and $H_Z$ denote the fractions near the three supports, and $U$ the fraction exclusive to $X$. Include each support in its own near and exclusive sets. In this section $d_1,d_2,z$ are \textbf{fractions} near both endpoints of $XY,XZ,YZ$, respectively. Every vertex is near one or two supports, so
+\begin{equation*}
+d_1+d_2=P-U,\qquad D=(d_1-d_2)/2,\qquad
+d_1=(P-U)/2+D,\qquad U=1-H-H_Z+z .
+\end{equation*}
+All three near fractions are less than $x$. Indeed let
+\begin{equation*}
+B(a)=(1-c-a/2)^2+(1-2c)^2-(1-a)^2/2.
+\end{equation*}
+Each fraction $a$ satisfies $a\le(2K+1)/n<2c$. If $a\ge x$, the outside count is less than $2K$, so (4) implies $B(a)\le0$. But $B'(a)=c-a/2>0$ on this range and $B(x)=0.0000002783>0$. In particular the outside count for each support exceeds $cn$.
+
+\subsection*{4.2. Two initial segments at Y}
+
+Let $t,t'$ count the vertices near $Y$ on $YX,YZ$, respectively, excluding $Y$. Write $\delta=(t-t')/n$. Temporarily assume $U\le M$. Then $H>1-x-M>1/5$, so the outside count at $Y$ is less than $2K$. We have
+\begin{equation*}
+0\ge B(H)+(1-H)\nu/2+3\delta^2/4
+\end{equation*}
+by (4). Since $B(1-x-M)=-0.0153681841>-3(0.15)^2/4$, we get $|\delta|<0.15<1-2c$. (4) now allows the coefficient $5/4$ in place of $3/4$, giving $|\delta|<0.112$.
+
+The two arms start with $v=t-nd_1$ and $w=t'-nz$ vertices exclusive to $Y$. All these vertices are strictly within radius $b_Y/2$. For the $YZ$ arm this is the hypothesis. For the $YX$ arm it follows from the last calculation in \S{}5.2, whose argument on $YX$ is independent of the radius assumption on $YZ$. Explicitly, in the scale $|XY|=1$, an exclusive vertex on $YX$ has radius $r$ satisfying
+\begin{equation*}
+1\ge r^2+\sin^2Y+2r\sin Y\cos Y,\qquad
+r\le\frac{\cos Y}{\sqrt{1+\sin^2Y}+\sin Y}<\frac{\sin X}{2}=\frac{b_Y}{2}.
+\end{equation*}
+Apply (5) on both arms. Their extra rows and open edges are disjoint, and the common support contributes no extra term. On an arm with $a$ near vertices and $a_0$ initial exclusive vertices, the gain is at least
+\begin{equation*}
+V^2+2\min\{V,(I_0+V)_+\}^2,\qquad
+V=(a_0-a/2)_+/n,\qquad I_0=(n(1-H)-2K+a)/(2n).
+\end{equation*}
+For $U\le u\le M$ put
+\begin{equation*}
+\begin{aligned}
+R(u)&=1-x-u-3H/4-\delta/4,& S(u)&=1-x-u+1/2-c-H-\delta/2,\\
+Q&=(H+\delta)/4-d_1,& T&=1/2-c+\delta/2-d_1.
+\end{aligned}
+\end{equation*}
+On $YZ$ we have $V\ge R(u)-\nu/4$ and $I_0+V\ge S(u)$, using $z\le u+H+x-1$ and $t'/n=(H-\delta-\nu)/2$. In fact $I_0+V\ge(n(1-H)-2K+2t')/(2n)-z$. On $YX$ the corresponding bounds are $Q-\nu/4$ and $T$. Also
+\begin{equation*}
+0<1-x-M-3x/4-0.112/4<R(u)\le(x+0.112)/4 ,
+\end{equation*}
+where the upper bound uses $1-x-u<H$.
+
+Let $A=\min(R(u),S(u))$ and $Z'=\min(Q,T)$. For any $0\le p\le0.035$, $0\le r\le0.011$, $0\le t_0\le0.006$, the two gains imply
+\begin{equation*}
+\begin{aligned}
+0>\mathcal Y(u)={}&B(H)+5\delta^2/4+R(u)^2+4pA-2p^2\\
+&+2rQ-r^2+4t_0 Z'-2t_0^2 .
+\end{aligned}
+\tag{K1}
+\end{equation*}
+Indeed the two gains together are at least
+\begin{equation*}
+(R(u)-\nu/4)_+^2+2(A-\nu/4)_+^2+(Q-\nu/4)_+^2+2(Z'-\nu/4)_+^2 .
+\end{equation*}
+Use $y_+^2\ge2ay-a^2$ for $a\ge0$ on the last three squares with $a=p,r,t_0$, respectively. For the first square use $(R(u)-\nu/4)_+^2\ge R(u)^2-R(u)\nu/2$. Removing the shifts by $\nu/4$ costs at most
+\begin{equation*}
+\nu[(x+0.112)/8+p+r/2+t_0]<(1-H)\nu/2 .
+\end{equation*}
+If $U\le L$, take $u=L$, $p=0.035$, $r=t_0=0$. The unrestricted minima of $\mathcal Y(L)$ over $H,\delta$ for $A=S(L),R(L)$, respectively, are
+\begin{equation*}
+\frac{356613}{1250000000},\qquad \frac{467779}{234375000}.
+\end{equation*}
+Both follow from the square completion in \S{}4.5 below with only $H,\delta$ present. This contradicts (K1). We conclude $U>L$, which also holds if the temporary assumption $U\le M$ fails.
+
+\subsection*{4.3. The exclusive block at X}
+
+Since $P<x<2L<2U$, the number $n(P-U)$ of near vertices outside the exclusive block is less than the block size $nU$. Thus (7) and (9) give
+\begin{equation*}
+0\ge F(P,U)+D^2-5J/n^2+(6U-2P-1/2)\nu-7\nu^2/4,
+\tag{K2}
+\end{equation*}
+where $J$ is the loss from a shortened cut in (7), and
+\begin{equation*}
+F(P,U)=P^2+cP-5PU+c^2-2c+1/2+(2-4c)U+4U^2 .
+\end{equation*}
+The last two terms of (K2) together exceed $0.05\nu/4$, since $6L-2x-1/2-7/(4\cdot34)>0.05/4$. For fixed $P<x$ the function $F(P,U)$ increases for $U\ge L$ because $2-4c+8L-5x>0$. Define $F_0(u)=F((5u-c)/2,u)$, the unrestricted minimum in $P$.
+
+Let $v_1,v_2$ count the vertices exclusive to $X$ on $XY,XZ$, respectively, excluding $X$. Suppose $J>0$ and the first arm is shortened. Then $v_1<n(P-U)/2$ and $nd_1>v_2+1=nU-v_1$ by the loss formula in (7). Hence $|D|>2U-P$. The same bound holds when the second arm is shortened. With $J/n^2\le(3P/2-5U/2)_+^2/4$, this gives
+\begin{equation*}
+F(P,U)+D^2-5J/n^2
+\ge F_0(L)+(2L-x)^2-\frac54(3x/2-5L/2)^2
+=0.000186489275>0 .
+\end{equation*}
+Thus $J=0$. Since $F_0(M)=0.0000297548>0$, monotonicity at fixed $P$ now excludes $U\ge M$. We have proved $L<U<M$, so (K1) applies with $u=U$.
+
+\subsection*{4.4. Extra equalities at outside vertices}
+
+List the $b=n(1-P)$ outside targets of $X$ consecutively, starting on $XY$ and proceeding through $Y$ toward $Z$. Before $Y$ the list contains exactly the $v$ vertices exclusive to $Y$ on $XY$, by coverage of that arc. The first $w$ intermediate vertices on $YZ$ are exclusive to $Y$, so the $i$th of these has list index $j=v+1+i$.
+
+At this vertex, the original outside count in \S{}2 used at least $(b-j-K)_+$ equal pairs among the later targets. Its $i$ backward distances along $YZ$ up to and including $Y$ are distinct. Their maximum is the distance to $Y$, strictly less than $b_Y/2$ by the short-case hypothesis. Every distance to a vertex outside for $Y$ exceeds $b_Y/2$ by the triangle inequality. Among later targets only the next $t'-i$ vertices are near $Y$. Thus at least $(2i-t')_+$ backward lengths are absent from the later targets. Those targets use at most $K-(2i-t')_+$ distinct distances.
+
+Put $m=b-K-v-1$. The increase over the old lower bound at this row is
+\begin{equation*}
+(m-i+(2i-t')_+)_+-(m-i)_+
+=\big(\min(2i-t',i+m-t')\big)_+ .
+\end{equation*}
+This can be positive even for $i>m$. We have strengthened a count at the same observer, using pairs of later targets only. Their bisectors meet the open path containing the near vertices of $X$ at this observer. The earlier-target count at the same observer is disjoint, and no other observer or open edge can use that intersection.
+
+Each increase is at least $(i-\max(t'/2,t'-m))_+$. Summing from $1$ to $w$ and using the right-endpoint integral bound gives at least
+\begin{equation*}
+\frac12\big(\min(w-t'/2,w+m-t')\big)_+^2
+\end{equation*}
+additional pairs. Write $R=R(U)$ and $S=S(U)$. We have $w-t'/2\ge nR-1/4$. The other argument satisfies
+\begin{equation*}
+w+m-t'=b-K-v-1-nz>nI,\qquad
+I=2-x-P/2-c-3H/2-\delta/2-3U/2+D .
+\end{equation*}
+Indeed $v/n=(H+\delta-\nu)/2-d_1$, $d_1=(P-U)/2+D$ and $z\le U+H+x-1$. The two half-unit corrections from $v$ and $K$ cancel the $-1$.
+
+Let $C=\min(R,I)$. Choose $j_0=0.05$ for $C=R$ and $j_0=0.024$ for $C=I$, taking either choice in a tie. After division by $n^2$ the extra count is at least
+\begin{equation*}
+\frac12(C-\nu/4)_+^2\ge j_0C-j_0^2/2-j_0\nu/4.
+\end{equation*}
+It adds to the right side of (K2), since that equation used the original outside count. The positive remainder in \S{}4.3 exceeds $j_0\nu/4$. We obtain
+\begin{equation*}
+0> F(P,U)+D^2+j_0 C-j_0^2/2 .
+\tag{K3}
+\end{equation*}
+\subsection*{4.5. Exact square completions}
+
+In (K1) take $u=U$, $p=0.029$, $r=0.011$ and $t_0=0.006$. Add the two necessary inequalities (K1) and (K3), each derived from its own support. Substitute $P=E+(5U-c)/2$. For each of the eight choices of $A,Z',C$, the sum of their right sides is a quadratic in $H,\delta,E,D$. For fixed $U$ its quadratic part is
+\begin{equation*}
+\frac5{16}(H+3\delta/5)^2+\frac65\delta^2+E^2+D^2.
+\end{equation*}
+If its constant term is $a$ and its linear coefficients are $b_H,b_\delta,b_E,b_D$, the unrestricted minimum is therefore
+\begin{equation*}
+a-\frac45 b_H^2-\frac5{24}(b_\delta-3b_H/5)^2
+-\frac14(b_E^2+b_D^2).
+\end{equation*}
+For the two-variable calculation in \S{}4.2 omit $E,D$ and their coefficients. For the present four-variable calculation the minimum is a quadratic in $U$ with coefficient $-37/12$ on $U^2$ in all eight cases. It is concave, so the smaller of its values at $L,M$ is a lower bound throughout the interval. The table gives both endpoint values multiplied by $15\,000\,000\,000$.
+
+\begin{center}\begin{tabular}{cccrr}\hline
+$A$ & $Z'$ & $C$ & At $L$ & At $M$ \\
+$S$ & $Q$ & $R$ & 12437653 & 12152403 \\
+$S$ & $Q$ & $I$ & 2302453 & 542203 \\
+$S$ & $T$ & $R$ & 10776853 & 11691603 \\
+$S$ & $T$ & $I$ & 881653 & 321403 \\
+$R$ & $Q$ & $R$ & 36380053 & 31019803 \\
+$R$ & $Q$ & $I$ & 25229853 & 18394603 \\
+$R$ & $T$ & $R$ & 38199253 & 34039003 \\
+$R$ & $T$ & $I$ & 27289053 & 21653803 \\
+\hline\end{tabular}\end{center}
+
+Even the smallest value, $321403/15000000000$, is positive. Since the minimum was taken over all real $H,\delta,E,D$ for each choice, no restrictions on where that choice is active are needed. This contradicts the strict negativity required by (K1) and (K3), proving the conditional result. $\square$
+\section*{\textcolor{teal}{5}\quad The remaining case and two radius bounds}
+
+There is now an intermediate vertex exclusive to $Y$ on $YZ$ whose distance from $Y$ is \textbf{at least} $b_Y/2$. In particular the equality case is included.
+
+\subsection*{5.1. All exclusive radii at X are small}
+
+For any intermediate vertex $p$ exclusive to $P$ on $PR$, scale $|PR|=1$ and put $r=|Pp|/b_P$. We have $b_P=\sin R$ and $|Rp|\ge b_R=\sin P$. The cosine law with $\angle PpR\ge\pi-S$ gives
+\begin{equation*}
+G_{P,R,S}(r)=r^2\sin^2R+2r\sin R\sin P\cos S-\cos^2P\le0 .
+\tag{10}
+\end{equation*}
+This expression increases strictly for $r\ge0$. Put
+\begin{equation*}
+\alpha=\frac{\sin Y\cos X}{\sin Z},\qquad
+1-\alpha=\frac{\sin X\cos Y}{\sin Z}.
+\end{equation*}
+Both quantities are positive and $\cos X\le\alpha$. Consequently
+\begin{equation*}
+\frac{\cos^2Y}{\sin^2Z}=\frac{(1-\alpha)^2}{\sin^2X}
+\le\frac{1-\alpha}{1+\alpha},\qquad
+\sin^2Y\ge(1+\alpha)/2 ,
+\end{equation*}
+where the second assertion follows by bounding $\cot^2Y$ with the first. Our case assumption implies $G_{Y,Z,X}(1/2)\le0$, so $1/4+\alpha\le\cos^2Y/\sin^2Z$. Thus $4\alpha^2+9\alpha-3\le0$, giving $0<\alpha<0.295$.
+
+We have $G_{X,Y,Z}(r)\ge G_{X,Z,Y}(r)$ for $r\ge0$, since $\sin Y\ge\sin Z$ and $\cos Z\ge\cos Y$. Thus $G_{X,Z,Y}(r)\le0$ for the exclusive radii on either arm at $X$. Write $\sigma=\max_{p\in\mathcal U}r_p/b_X$. We obtain
+\begin{equation*}
+\sigma^2+2(1-\alpha)\sigma\le\frac{\cos^2 X}{\sin^2 Z}
+=\frac{\alpha^2}{\sin^2Y}\le\frac{2\alpha^2}{1+\alpha}.
+\end{equation*}
+For $\sigma=0.09$ the difference between the leftmost and rightmost expressions decreases with $\alpha$ and equals $31/51800>0$ at $\alpha=0.295$. Dropping $\sigma^2$ also gives
+\begin{equation*}
+\sigma<0.09,\qquad \sigma\le\frac{\alpha^2}{1-\alpha^2}.
+\tag{11}
+\end{equation*}
+\subsection*{5.2. A trade-off on the arc XY}
+
+Every intermediate vertex $y$ of $XY$ with $|Yy|\ge b_Y/2$ satisfies
+\begin{equation*}
+r_y<(1-2\sigma)b_X .
+\tag{12}
+\end{equation*}
+Otherwise scale $|XY|=1$, put $k=1-2\sigma$, and use $r_y\ge k\sin Y$. Since $2\sin Y\cos Z=\sin X+\sin(Y-Z)\ge\sin X$, the cosine law implies
+\begin{equation*}
+\begin{aligned}
+1&\ge k^2\sin^2Y+\sin^2X/4+k\sin Y\sin X\cos Z\\
+ &\ge k^2(1+\alpha)/2+(1/4+k/2)(1-\alpha^2).
+\end{aligned}
+\end{equation*}
+The last expression increases with $k$ and is concave in $\alpha$. On $[0,1/50]$ use $k\ge49/50$ from (11), and on $[1/50,59/200]$ use $k\ge41/50$. Its excess over $1$ at the two endpoints of each interval is respectively $1101/5000$, $57377/250000$, $133/50000$, $15177/400000$. This proves (12).
+
+We also need that every vertex $y$ exclusive to $Y$ on the arm toward $X$ has $|Yy|<b_Y/2$. This is immediate at $Y$ itself. For an intermediate vertex, in the same scale let $r=|Yy|$ and $w=|Xy|\ge\sin Y$. Since $Z\le Y$ and $Y>\pi/4$,
+\begin{equation*}
+1\ge r^2+w^2+2rw\cos Z\ge r^2+\sin^2Y+2r\sin Y\cos Y ,
+\end{equation*}
+whence
+\begin{equation*}
+r\le\frac{\cos Y}{\sqrt{1+\sin^2Y}+\sin Y}
+<\frac{\sqrt3-1}{2}<\frac{\sin X}{2}=\frac{b_Y}{2}.
+\end{equation*}
+
+\section*{\textcolor{teal}{6}\quad Both ends of the arc YZ}
+We now return to the notation of Sections 1--3. Set $x=0.41414$, $m=1-2x=0.17172$ and $h=1/2-c=0.08492$. In Sections 6--7, $h$ denotes this constant and $H_Q$ denotes the fraction near a support $Q$.
+The two arms at $X$ are numbered $1,2$ toward $Y,Z$ respectively. Excluding $X$, let $v_i,w_i,t_i$ count on arm $i$ the exclusive vertices of $X$, those with radius below $b_X/3$, and all near vertices of $X$, respectively. These are nested initial segments. In particular every exclusive radius is below $0.09b_X$ by (11). Let
+\begin{equation*}
+\begin{gathered}
+u=1+v_1+v_2,\qquad w=1+w_1+w_2,\qquad U=u/n,\quad W=w/n,\\
+e_i=(w_i-v_i)/n,\qquad e=e_1+e_2=W-U,\\
+L=(t_1-w_1)/n,\qquad M=(t_2-w_2)/n,\qquad l=L+M,\quad r=L-M.
+\end{gathered}
+\end{equation*}
+Thus $H_X=U+e+l$. Call the last $nL$ and $nM$ near vertices on the respective arms the two terminal lists. Let $d_1=t_1-v_1$ count the vertices near both $X,Y$. Among the first terminal list let $j$ count the vertices whose distance to $Y$ is below $b_Y/2$. Define
+\begin{equation*}
+P=(d_1-j)/n,\qquad z=(P-e)_+ .
+\end{equation*}
+Since $P=e_1+L-j/n$, we have $0\le z\le L-j/n\le L$. All counts multiplied by $n$ that are used to choose targets are integral.
+\subsection*{6.1. Statement}
+
+Let $\rho$ be the fraction near both $Y,Z$. With $U,P$ as above define
+\begin{equation*}
+T=U-m-\nu,\qquad F(q)=(c-x/2+q/4)q.
+\end{equation*}
+\textbf{Lemma.} We have $H_Q<x-\nu$ at every support and $T>0$. If $T\le1/20$, then for every $p\ge P$,
+\begin{equation*}
+F(T)>M(T,p)=\min_{d\in\mathbb R}
+\left[
+20d^2+(A+d)_+^2+2(B+2d)_+^2+
+\frac56 C_+^2+\frac32(D-C/6)_+^2
+\right],
+\tag{S1}
+\end{equation*}
+where $r_+=\max(r,0)$ and
+\begin{equation*}
+A=(x-T)/4-p,\qquad B=h-p,\qquad E=x-c-T/2,\qquad
+C=A+d+E,\qquad D=B+d+E.
+\end{equation*}
+In particular, for any trial value $0\le T_0\le1/20$ and any $p\ge P$, the test $F(T_0)\le M(T_0,p)$ implies $T>T_0$. This gives the lower bound $U>m+T_0+\nu$.
+
+\subsection*{6.2. Near counts and the length of the common arc}
+
+Set $\Delta_Q=x-H_Q$ and let
+\begin{equation*}
+B_c(H)=(1-c-H/2)^2+(1-2c)^2-(1-H)^2/2.
+\end{equation*}
+If $H_Q\le1/5$, then $\Delta_Q>\nu$ directly. Otherwise the number outside is less than $2K$ and (4) applies. We have $H_Q\le(2K+1)/n<2c$, $B_c'(H)=c-H/2$ and $B_c(x)=2783/10^{10}>0$. Consequently $H_Q<x$, and
+\begin{equation*}
+F(\Delta_Q)=B_c(x)-B_c(H_Q)>(1-x+\Delta_Q)\nu/2.
+\end{equation*}
+Since $(1-x+\Delta_Q)/2>c-x/2+\Delta_Q/4$, we obtain $\Delta_Q>\nu$.
+
+By coverage of all vertices and inclusion-exclusion,
+\begin{equation*}
+U=1-H_Y-H_Z+\rho,\qquad T+\nu=\Delta_Y+\Delta_Z+\rho .
+\end{equation*}
+In particular $T>0$. Suppose now $T\le1/20$. Then both $\Delta_Y$ and $\Delta_Z$ are less than $T-\rho$. For $Q=Y,Z$ let $\delta_Q$ be the number near $Q$ on the arm $QX$ minus the number near $Q$ on its other arm, divided by $n$, excluding $Q$ from both counts. In both instances $H_Q>x-1/20>1/5$, and the outside count is greater than $K$ since $H_Q<x$. By (4),
+\begin{equation*}
+3\delta_Q^2/4<F(1/20)=22051/2000000<3(1-2c)^2/4.
+\end{equation*}
+Thus we may use the coefficient $5/4$ in that inequality. Write
+\begin{equation*}
+y=\delta_Y/4,\qquad g=\delta_Z/4,\qquad d=\min(y,0).
+\end{equation*}
+For the moment $d$ denotes this particular value. We minimize only at the end.
+
+Let $t,t'$ count the vertices near $Y$ on $YX,YZ$, respectively, excluding $Y$. Then
+\begin{equation*}
+t/n=(H_Y-\nu)/2+2y,\qquad t'/n=(H_Y-\nu)/2-2y.
+\end{equation*}
+On $YX$ the first $t-d_1$ are exclusive to $Y$, so their distances to $Y$ are less than $b_Y/2$ by \S{}5.2. The $j$ additional vertices counted above are disjoint from these. By monotonicity at least the first $v=t-d_1+j=t-nP$ positions have distance less than $b_Y/2$. On $YZ$ let $w$ be the number of vertices other than $Y$ with distance less than $b_Y/2$ from $Y$.
+
+Let $L$ be the number of edges of $YZ$. Its $L-1$ intermediate vertices are all near at least one endpoint. All $n\rho$ vertices near both lie on this arc. Subtracting these from the sum of the two arm counts gives
+\begin{equation*}
+\begin{aligned}
+L/n&=t'/n+(H_Z-\nu)/2-2g-\rho+\nu\\
+   &=x-(T+\nu+\rho)/2-2y-2g .
+\end{aligned}
+\end{equation*}
+The $L$ distances from $Y$ along $YZ$ are distinct. The $v$ distances from $Y$ along the initial part of $YX$ are distinct and can overlap only the first $w$ of the former distances. Hence $K\ge L+(v-w)_+$. With $R=w/n-t'/(2n)$ we have $w>v+L-cn+1/2$, and substitution gives
+\begin{equation*}
+R>(H_Y-\nu)/4-P+y+E-\rho/2-2g.
+\tag{S2}
+\end{equation*}
+The $1/2$ in the bound on $K$ cancels the $-\nu/2$ in $L/n$.
+
+\subsection*{6.3. Gains on both arms of Y}
+
+For an arm with $t_0$ near vertices, suppose its first $v_0$ vertices are within distance strictly less than $b_Y/2$ of $Y$. Equation (5) gives an additional contribution of at least
+\begin{equation*}
+V^2+2\min\{V,(I+V)_+\}^2,\qquad
+V=(v_0-t_0/2)_+/n,\qquad I=(n-nH_Y-2K+t_0)/(2n).
+\end{equation*}
+These gains can be used on both arms at once. The additional rows and open edges are disjoint, and the common starting vertex is unused at the second level. Also $A\ge B$ since $x-1/20>4h$.
+
+\textbf{Arm $YX$.} With $(t_0,v_0)=(t,v)$,
+\begin{equation*}
+V=\big((H_Y-\nu)/4+y-P\big)_+\ge(A+d-\nu/4)_+ .
+\end{equation*}
+Moreover $I>h-H_Y/4+y+\nu/4$, so $I+V>h+2y-P\ge B+2d$. Since $d\le0$, we have $A+d\ge B+2d$. Together the gains are at least
+\begin{equation*}
+(A+d-\nu/4)_+^2+2(B+2d-\nu/4)_+^2.
+\tag{S3}
+\end{equation*}
+\textbf{Arm $YZ$.} With $(t_0,v_0)=(t',w)$ we have $V=R_+$. Put
+\begin{equation*}
+C'=C-\rho/4-\nu/4,\qquad D'=D-\rho/2-\nu/4 .
+\end{equation*}
+By (S2), $H_Y>x-T+\rho$, $y\ge d$ and $p\ge P$, we obtain $R>C'-2g$. Here $I>h-H_Y/4-y+\nu/4$. Adding (S2) cancels the terms in $H_Y,y,\nu$, giving
+\begin{equation*}
+I+V>B+E-\rho/2-2g\ge D'-2g .
+\end{equation*}
+Since $C'\ge D'$, the two gains are at least $(C'-2g)_+^2+2(D'-2g)_+^2$.
+
+Combine the last bound with the imbalance term $5\delta_Z^2/4=20g^2$ from the separate inequality at $Z$. Then
+\begin{equation*}
+20g^2+(C'-2g)_+^2+2(D'-2g)_+^2
+\ge \frac56(C')_+^2+\frac32(D'-C'/6)_+^2 .
+\tag{S4}
+\end{equation*}
+If $C'\le0$, both terms on the right vanish. For $C'>0$ the left side is a strictly convex differentiable function of $g$. If $D'\le C'/6$ its derivative vanishes at $g=C'/12$. Otherwise the derivative vanishes at $g=(C'+2D')/16$, with both positive parts active since $C'/6<D'\le C'$. Substitution gives (S4).
+
+\subsection*{6.4. Removing the finite corrections}
+
+Add the necessary inequalities at $Y$ and $Z$, each derived from its own intersection count. Their left sides sum to
+\begin{equation*}
+F(\Delta_Y)+F(\Delta_Z)\le F(T+\nu-\rho)
+\end{equation*}
+because the cross term in $F(\Delta_Y+\Delta_Z)$ is nonnegative. Their right sides include at least $(1-x)\nu$, $20y^2\ge20d^2$, (S3), and the right side of (S4). The inequality is strict because $B_c(x)>0$.
+
+Let $\Phi(d)$ denote the expression inside the minimum in (S1). To compare the corrected terms with $\Phi(d)$ use
+\begin{equation*}
+r_+^2-(r-u)_+^2\le2r_+u\quad(u\ge0).
+\end{equation*}
+We have $A+d,C\le x/4$ and $B+2d,D-C/6\le h$, as $p\ge0$, $d,E\le0$ and $D\le C$. In the last term the exact shift is
+\begin{equation*}
+D'-C'/6=D-C/6-11\rho/24-5\nu/24 .
+\end{equation*}
+Thus the loss in replacing the four squares of $\Phi(d)$ by their shifted versions is at most $a_\rho\rho+a_\nu\nu$, where
+\begin{equation*}
+a_\rho=5x/48+11h/8,\qquad
+a_\nu=x/8+h+5x/48+5h/8 .
+\end{equation*}
+Write $a=c-x/2$. Expanding $F$ and using $T\le1/20$, $\nu\le1/35$, $0\le\rho<T+\nu$, gives
+\begin{equation*}
+F(T)+(a+1/40+1/140)\nu-a\rho
+\ \ge\ F(T+\nu-\rho)
+\ >\ \Phi(d)+(1-x-a_\nu)\nu-a_\rho\rho .
+\end{equation*}
+Both residual coefficients are positive,
+\begin{equation*}
+a-a_\rho=\frac{115453}{2400000},\qquad
+1-x-a_\nu-a-1/40-1/140=\frac{15161}{134400}.
+\end{equation*}
+Therefore $F(T)>\Phi(d)$ at the actual $d=\min(y,0)$. Minimizing over all real $d$ proves (S1).
+
+Finally, at fixed $d$ every positive-part argument in (S1) is nonincreasing in both $T$ and $p$. In $D-C/6$ their coefficients are $-3/8$ and $-5/6$, respectively. Thus $M$ is nonincreasing in each parameter, while $F$ increases on $[0,\infty)$. If $T\le T_0$ then (S1) forces $F(T_0)>M(T_0,p)$. This proves the claimed trial-value test, which also holds trivially when $T>1/20$. $\square$
+
+
+\section*{\textcolor{teal}{7}\quad Using outside observers at both other contacts}
+In the outside list for $Y$, start on $YX$ and proceed through $X$ toward $Z$. There are exactly $v_1$ vertices before $X$, since the vertices of $XY$ outside for $Y$ are precisely the ones exclusive to $X$. Every vertex of $XZ$ is outside for $Y$. Put $b=n(1-H_Y)$ and $k=b-K-v_1-1$.
+
+For $1\le i\le w_2$ consider the $i$th vertex on $XZ$ after $X$. Its index in this list is $v_1+1+i$. Its $i$ distances back to the preceding vertices on this arm, including $X$, are distinct and below $b_X/3$. Every distance from this vertex to an outside target of $X$ exceeds $2b_X/3$. Only $t_2-i$ later targets are near $X$. Consequently at least $(2i-t_2)_+$ of its backward distances are absent from its later targets. This argument only requires that the observer lie in the initial segment of size $w_2$. It can be near both $X$ and $Z$.
+
+The original lower bound for equal pairs among later targets at this observer was $(k-i)_+$. The improvement is at least
+\begin{equation*}
+(k-i+(2i-t_2)_+)_+-(k-i)_+
+=\min(2i-t_2,i+k-t_2)_+ .
+\end{equation*}
+As in Section 4.4, we are increasing one count at the same observer. Both targets of each counted pair are later in the list. The perpendicular bisector meets the boundary path containing the near vertices of $Y$ at this observer, so this intersection cannot be counted at another observer or open edge. Earlier-target pairs at the same observer are disjoint. In particular the increase is compatible with the near-row and open-edge improvements in (S3) and (S4).
+
+The summand is at least $(i-\max(t_2/2,t_2-k))_+$. Summing by the right-endpoint integral and dividing by $n^2$ yields at least $\frac12\min(R_2,I_2)_+^2$, where
+\begin{equation*}
+R_2=(w_2/n-M)/2,\qquad I_2=1-x-c-v_1/n-M .
+\end{equation*}
+Indeed $w_2-t_2/2=nR_2$ and $(w_2+k-t_2)/n>I_2+\nu/2$ by $H_Y<x-\nu$ and $K<cn-1/2$. Interchanging $Y,Z$ gives a gain of at least $\frac12\min(R_1,I_1)_+^2$ in the outside count for $Z$, where
+\begin{equation*}
+R_1=(w_1/n-L)/2,\qquad I_1=1-x-c-v_2/n-L .
+\end{equation*}
+The inequalities at $Y$ and $Z$ each hold separately. Add them as in Section 6.4. The new terms are retained throughout its finite corrections. There is no charge from the $Z$ count against the intersection budget for $Y$.
+
+\subsection*{7.1. Eliminating the individual arm counts}
+
+We have the identities
+\begin{equation*}
+\begin{aligned}
+ 2(R_1+R_2)&=m+T+e-l, & I_1+I_2&=1-2c-T-l,\\
+ 2R_1+I_2&=1-x-c+e_1-l,& 2R_2+I_1&=1-x-c+e_2-l .
+\end{aligned}
+\end{equation*}
+For two real numbers $a,b$ and nonnegative weights $s,t$ with $s+t>0$, Cauchy's inequality gives $(a_+^2+b_+^2)/2\ge(sa+tb)_+^2/[2(s^2+t^2)]$. Apply this to the two minima in this section. If both choose $R$ or both choose $I$, take weights $1,1$. For the two mixed choices give weight two to $R$ and one to $I$. Dropping $T$ in the first identity and $e_i$ in the last two gives the lower bound
+\begin{equation*}
+J(T,e,l)=\min\left\{
+ \frac{(m+e-l)_+^2}{16},\quad
+ \frac{(1-2c-T-l)_+^2}{4},\quad
+ \frac{(1-x-c-l)_+^2}{10}\right\}.
+\end{equation*}
+In the notation of (S1) this proves the strengthened comparison
+\begin{equation*}
+ F(T)> M(T,p)+J(T,e,l)\qquad(0<T\le1/20,\ p\ge P).
+\tag{O1}
+\end{equation*}
+Here $M(T,p)$ denotes the minimum of the shared arc objective, distinct from the arm fraction $M$. The new term is nondecreasing in $e$ and nonincreasing in $l,T$. For a box with lower endpoint $e_0$ and upper endpoints $E,L_+,Z_+$ on $e,l,z$, take $p=E+Z_+$. A failure of (O1) at a trial $q\in[0,1/20]$ with $e=e_0,l=L_+$ proves $T>q$. This remains true if $T>1/20$. The trial bound gives $U>m+q+\nu$ as before.
+In what follows take $p\ge e+z$, so $p\ge P$. We have $0\le e,l,z\le x-m<1/4$, $e+l\le x-m$ and $n(1-H_X)>cn$.
+
+\section*{\textcolor{teal}{8}\quad The two initial blocks at X}
+For an initial block of size $N$ contained in the radius-$b_X/3$ block and consisting of $X$ and an initial segment on each arm, let $G$ be any lower bound for the gain, divided by $n^2$, above the basic $(N^2+nH_X-N-1)/2$ distances in (6). These are row counts of distinct positive distances absent from the outside targets of $X$. Put $S=N/n$, $d=H_X-S$ and let $q_1,q_2$ be the two numbers of remaining near vertices, divided by $n$. Define
+\begin{equation*}
+\begin{aligned}
+a(d)&=2-3c-3d,\\
+f(S,d)&=c^2-2c+\tfrac12+(2-3c)S+(c-3S)d-d^2/4 .
+\end{aligned}
+\end{equation*}
+The block comparison (9), now with coefficient $c$, says
+\begin{equation*}
+ 0\ge f(S,d)+(q_1-q_2)^2/4+5G+(4S+3d-1/2)\nu-7\nu^2/4. \tag{A1}
+\end{equation*}
+Use (A1) separately for size $w$ and size $u$. Its validity requires only the separate counts of the same intersections, with no addition of credits across blocks.
+
+\textbf{The larger block.} Here $q_1=L,q_2=M$. We may take
+\begin{equation*}
+ G= l^2/4-l\nu-(1.5l-W)_+^2/4. \tag{A2}
+\end{equation*}
+To see this even when $nl\ge w$, in (6) take no extra entries and put $k=\lfloor(nl-1)_+/2\rfloor$. Use cuts $k_i=\min(k,w_i)$, and let $s_i=k-k_i$. The untruncated gain in counts is $k(nl-k-2)\ge n^2l^2/4-nl$. The loss due to truncation, by expansion, is
+\begin{equation*}
+ s_1(nL-w_2-1)+s_2(nM-w_1-1)-s_1s_2 .
+\end{equation*}
+If $s_1\ge s_2$ this is at most $s_1(nl-w_2-1)$, since $s_2nM\le s_1nM$. For a positive upper bound, $s_1=k-w_1$ and the two factors sum to $k+nl-w\le1.5nl-w$. The other ordering is symmetric. This proves (A2) in both cases.
+
+\textbf{The exclusive block.} Here $q_1=e_1+L$ and $q_2=e_2+M$. Write $\Delta=q_1-q_2=r+e_1-e_2$. In particular $|\Delta|\ge(|r|-e)_+$. For $z>0$ we also have $e_1+L\ge P=e+z$ and thus $\Delta\ge e+2z-l$.
+
+
+\subsection*{8.1. Which distances can be added?}
+Put $\ell_1=nL$, $\ell_2=nM$.
+To justify the extra entries, at an exclusive vertex on arm $i$ the last $\ell_i$ near vertices of the same arm give distinct forward distances absent from the outside targets, by (2). Each is at least $(1/3-\sigma)b_X>2\sigma b_X$, hence longer than all chords of $\mathcal U$.
+
+There is an alternative for an exclusive vertex $p$ on arm two. The $\ell_1-j$ vertices $y$ on arm one that fail the half-altitude test at $Y$ satisfy $b_X/3\le r_y<(1-2\sigma)b_X$ by (12). Thus
+\begin{equation*}
+2\sigma b_X<|py|<(1-\sigma)b_X ,
+\end{equation*}
+so their lengths lie strictly between the internal lengths of $\mathcal U$ and the outside distances in that row. They are distinct. Indeed for any later such $y'$ put the origin at $X$ and let $f$ be the unit vector from $y$ to $y'$. Since $\angle Xyy'\ge\angle XyY\ge\pi-Z$ and $Z\le\pi/3$,
+\begin{equation*}
+y\cdot f\ge r_y\cos Z\ge b_X/6>r_p\ge p\cdot f .
+\end{equation*}
+Expanding the squared distances gives $|py'|>|py|$. We next count their possible overlaps across all rows.
+
+\subsection*{8.2. Counting each shared target pair once}
+Let $g$ denote a lower bound before the uniform error, so that a gain $G=g-l\nu-\nu^2/4$ is admissible in (A1) for $N=u$. Different such bounds are alternatives.
+
+Each exclusive row on arm one can add all $nL$ forward lengths, and each row on arm two all $nM$ forward lengths, as in Section 8.1. They are distinct in their row, longer than the assigned internal chords, and absent from the outside targets. In each row on arm two one may instead take a fixed list of $nz$ targets from the $nL-j$ usable targets of arm one. In particular both arms admit at least $nz$ entries. Two unconditional choices are
+\begin{equation*}
+ 4g=4Uz,\qquad 4g=2Ul-r^2. \tag{A3}
+\end{equation*}
+For the first, the actual gain is at least $(U-\nu)z$ and $z\le l$. For the second, use only each arm's own list. Put $b=(v_2-v_1)/n$. Before any cut the gain multiplied by four is $2(U-\nu)l-2br$. If $r\ge0$, replace the initial rows of arm two by all their forward distances. (6) gives an additional gain of at least $k(nb-1-k)/n^2$ for an integer $0\le k\le v_2$. Four times its maximum is at least $(b-\nu)_+^2-\nu^2$ by rounding the nonnegative maximizer. Use $y_+^2\ge2ry-r^2$ with $y=b-\nu$. The loss $2\nu(l+r)$ is at most $4l\nu$. For $r<0$ interchange arms.
+
+Now suppose $z>0$ and $e\le U-\nu$. In each exclusive row on arm two take \textbf{both} its own $nM$ targets and the fixed $nz$ targets on arm one. Both lists are individually injective in each row. Each pair made from one target of each list can give a coincidence in at most one row. All these observers lie on the open boundary path between the two targets through $X$. Their perpendicular bisector meets this path once. The total loss is therefore at most $n^2 z M$, including when only some of the rows are retained.
+
+The initial fourfold gain is at least
+\begin{equation*}
+     2(U-\nu)(l+z)+2b(z-r)-4zM.
+\end{equation*}
+Replace the initial rows of either arm by all forward entries as in (6). In that estimate use the full list sizes $nL,n(M+z)$ before subtracting the global loss, which still bounds the coincidences on the remaining rows. The respective additional fourfold gains are at least
+\begin{equation*}
+ (e_1-b-\nu)_+^2-\nu^2,\qquad (e_2+b-z-\nu)_+^2-\nu^2.
+\end{equation*}
+Indeed $e_1-b\le2v_1/n$ and $e_2+b-z\le2v_2/n$ by $e\le U-\nu$. Thus rounding to a nearest admissible integer in each one-cut comparison loses at most $\nu^2$ in fourfold units.
+
+Apply $y_+^2\ge 2ty-t^2$ on the first arm with $t=z-r$ when $r\le z$, and on the second with $t=r-z$ otherwise. We have $2(l+z+|r-z|)\le4l$ because $2z-l\le r\le l$. In the first case use $e_1\ge e+z-L$. In the second keep $e_2$. This gives
+\begin{equation*}
+\begin{aligned}
+ A_0&=z(2U-3l+2e+z),\qquad B_0=z(2U-2l+2z),\\
+ 4g&=2Ul+
+ \begin{cases}
+  A_0+r(z+l-2e),&r\le z,\\
+  B_0-(r-z)^2+2(r-z)e_2,&r\ge z .
+ \end{cases}
+\end{aligned} \tag{A4}
+\end{equation*}
+For $r\le0$, omitting the cross list and using the first-arm cut with $t=-r$ also gives $4g=2Ul-r(2e+2z-l)$, using $e_1\ge e+z-L$ once more.
+
+
+\section*{\textcolor{teal}{9}\quad The finite certificate over real parameters}
+Use the strengthened comparison (O1) to obtain the trial value $T_0$ in this section. In the box tests $J$ without arguments denotes the local imbalance bound, distinct from the outside gain $J(T,e,l)$.
+For a box in $(e,l,z)$ with lower endpoints $(e_0,l_0,z_0)$ and upper endpoints $(E,L_+,Z_+)$ take $p=E+Z_+$ and $u_0=m+T_0$. In this section $u_0$ is a lower estimate specific to this box. The true $U$ is at least $u_0+\nu$. Let $w_0=u_0+e_0$. Discard the box if $w_0+l_0>x$ or $z_0>L_+$. Tighten $L_+$ to $\min(L_+,x-w_0)$ and discard if either $l_0$ or $z_0$ exceeds it. Put $d_+=\min(x-u_0,E+L_+)$.
+
+Because $3m>c$ and $a(x-m)>0$, $f$ decreases in its second variable and increases in its first on the relevant domain. Put $R(b,h)=\min(0,b/35-h/1225)$. For $n\ge35$, $b\nu-h\nu^2\ge R(b,h)$ if $h\ge0$. Use
+\begin{equation*}
+\begin{aligned}
+ V_0={}& f(w_0,L_+)+5l_0^2/4-5(1.5L_+-w_0)_+^2/4\\
+ &+R(4w_0-2L_+-1/2+a(L_+),7/4),\\
+ U_0={}&4\big[f(u_0,d_+)+R(4u_0+3e_0-2L_+-1/2+a(d_+),3)\big],\\
+ J={}&\begin{cases}(e_0+2z_0-L_+)_+,&z_0>0,\\0,&z_0=0.\end{cases}
+\end{aligned}
+\end{equation*}
+The terms $a(L_+),a(d_+)$ retain the contribution of the extra $\nu$ in the first variable of $f$. In $V_0$ one may instead minimize $f(w_0,y)+5y^2/4$ exactly on $[l_0,L_+]$. Its minimizer is the projection of $(3w_0-c)/2$ to that interval. Both methods give valid lower bounds.
+
+By (A1) and (A2), $V_0+r^2/4\le0$. Reject if $V_0>0$. Otherwise $|r|\le T=\min(L_+,\sqrt{-4V_0})$, using an upper rounding of the square root. In the other block every admissible estimate for $4g$ must satisfy
+\begin{equation*}
+                       U_0+\Delta^2+5(4g)\le0. \tag{A5}
+\end{equation*}
+Here $\Delta^2\ge\max(J,|r|-E)^2$. From (A3) reject if $U_0+J^2+20u_0z_0>0$. Write $F=U_0+10u_0l_0$. Another lower bound for the left side of (A5) is
+\begin{equation*}
+   H(t)=F+\max(J,t-E)^2-5t^2,\quad t=|r|.
+\end{equation*}
+It is nonincreasing for $t\ge0$. If $H(T)>0$, reject. For the remaining tests using (A4) require $z_0>0$ and $E\le u_0$. Otherwise subdivide.
+
+Let $A_*,B_*$ be lower bounds for $A_0,B_0$. Use the minima of $z(2u_0-3L_++2e_0+z)$ and $z(2u_0-2L_++2z)$ on $[z_0,Z_+]$, or bound each factor separately using the sign of the second factor.
+
+\begin{itemize}
+\item For $r<0$, the interval is empty if $L_+<2z_0$. Otherwise put $T_-=\min(T,L_+-2z_0)$. The possibilities are excluded if at least one of the following is positive.
+\begin{equation*}
+\begin{aligned}
+ &H(T_-),\\
+ &F+J^2+5\min(0,T_-(2e_0+2z_0-L_+)),\\
+ &F+J^2+5\big[A_*+\min(0,T_-(2e_0-Z_+-L_+))\big].
+\end{aligned}
+\end{equation*}
+\end{itemize}
+
+\begin{itemize}
+\item For $0\le r\le z$, the linear expression in (A4) is bounded below using its two endpoints $0,z$. At $z$ it gives $B_0$. Thus $F+J^2+5\min(A_*,B_*)>0$ suffices.
+\item For $r\ge z$, the interval is empty when $T<z_0$. Otherwise the lower bound
+\begin{equation*}
+          F+\max(J,r-E)^2+5[B_*-(r-z_0)^2]
+\end{equation*}
+\end{itemize}
+is concave on each side of the breakpoint $E+J$. Test both ends of $[z_0,T]$ and the breakpoint if present. Alternatively take the better of the two minima obtained using $J^2$ alone and $(r-E)_+^2$ alone. The maximum of these two functions need not be concave.
+
+There is one more test on the last interval. Keep the last term of (A4) and the true square $\Delta^2$. For fixed $e,e_2,z$, the following is concave in $r$ on $[z,T]$.
+\begin{equation*}
+        F+5 B_* -5(r-z)^2+(r+e-2e_2)^2+10(r-z)e_2 .
+\end{equation*}
+At $r=z$ use $F+5B_*$. At $r=T$, minimizing the last two terms in $e_2\ge0$ gives $\Phi(T+e,T-z)$ where
+\begin{equation*}
+  \Phi(a,b)=a^2-(a-5b/2)_+^2\qquad(a,b\ge0).
+\end{equation*}
+It is nondecreasing in both arguments. Thus the bound at $T$ is at least
+\begin{equation*}
+       F+5B_*-5(T-z_0)^2+\Phi(T+e_0,(T-Z_+)_+).
+\end{equation*}
+A box is rejected only if every possible sign range is excluded. It is also valid to exclude the entire nonnegative range by $H(T)>0$ independently of the case split. Tests may be omitted, at the cost of more subdivisions.
+
+There is one refinement to the interval $0\le r\le z$. Denote by $T_*$ the box upper bound on $|r|$ called $T$ above. Reject whenever $T_*<2z_0-L_+$, since $r\ge2z-l$. On the nonnegative interval the left endpoint can be raised from zero to any $s\in[0,z_0]$ for which either $s\le 2z_0-L_+$ or $H(s)>0$, with $H$ as above. The latter follows because $H$ is nonincreasing and $H(|r|)\le0$ is necessary. For $r\in[s,z]$ the linear term in the first case of (A4) has endpoint lower bounds
+\begin{equation*}
+ A_*+s(z_0+l_0-2E),\qquad B_*.
+\end{equation*}
+The original test at zero remains available separately. The integer calculation uses half the lower endpoint of the $z$ interval rounded down on the integer scale, or $2z_0-L_+$ if larger. The rational calculation also tries $3z_0/5$ and $z_0/3$. These choices only affect how often a box is split.
+
+
+\subsection*{9.1. Evaluating a trial}
+For a fixed box and a trial $q\in[0,1/20]$, compute $M(q,p)$ as described below, and add $J(q,e_0,L_+)$ with the original upper endpoint $L_+$. Raise the lower endpoint of the trial interval only if their sum exceeds $F(q)$. The upper endpoint can be lowered otherwise. Only the lower endpoint is used as a certificate. In the next paragraph $q$ is reused for the scaled integer trial.
+\textbf{Integer implementation, 16 steps.} Use $S=10^5\cdot2^{24}$, $q=ST_0$, $\widehat c=Sc$, $\widehat x=Sx$ and $r=4Sd$. With $A,B,E$ evaluated at $T_0,p$, set
+\begin{equation*}
+a=4SA,\qquad b=4SB,\qquad u=4S(A+E),\qquad v=24S(B+E)-u.
+\end{equation*}
+Multiplying the objective by $24(4S)^2$ gives
+\begin{equation*}
+480r^2+24(a+r)_+^2+48(b+2r)_+^2+20(u+r)_+^2+(v+5r)_+^2.
+\end{equation*}
+The derivative is continuous and strictly increasing because of the positive quadratic term, so it has a unique zero. At $r=0$ it is nonnegative, so the minimizer lies in $r\le0$. Write the four terms as $w_i(h_i+j_i r)_+^2$. Initially retain only indices with $h_i>0$. For the retained indices form
+\begin{equation*}
+N=\sum_i w_i h_i j_i,\qquad H=480+\sum_i w_i j_i^2 .
+\end{equation*}
+Treating their squares as ordinary quadratics gives the trial minimizer $r=-N/H$. Delete every term with $Hh_i\le Nj_i$ and repeat until no deletion occurs. Each deleted quadratic has nonpositive derivative at the current trial minimizer. Removing it makes the remaining derivative nonnegative there, so the next zero moves weakly to the left. Every deleted positive part therefore stays zero. At termination the trial point is the unique zero of the full derivative. The scaled minimum is $\sum_i w_i h_i^2-N^2/H$, compared by integer cross multiplication with $96q(4\widehat c-2\widehat x+q)$, the scaled value of $F(T_0)$, after including the scaled outside gain on the minimum side.
+
+\textbf{Rational implementation, 17 steps.} The implementation sorts zero and all four breakpoints of the unscaled objective,
+\begin{equation*}
+-A,\qquad -B/2,\qquad -(A+E),\qquad -[6(B+E)-(A+E)]/5 .
+\end{equation*}
+The derivative is continuous, strictly increasing and affine between consecutive breakpoints. At the smallest listed point it is nonpositive, and at zero it is nonnegative. When $p\ge x/4$ the objective has minimum zero at $d=0$. The outside contribution is still included. Hence exact linear interpolation on the interval where its sign changes, or an endpoint where it vanishes, yields its unique zero. The calculation checks the derivative there and evaluates the objective with rational arithmetic. The different step counts affect only the strength of the returned lower bounds. Each one follows from (S1).
+
+\subsection*{9.2. Reproduction}
+Two exact programs evaluate (O1). The \href{https://github.com/dorukyksl/erdos-982-general-bound/blob/v1.2/outputs/paralel58son/tam.py}{integer implementation} uses the active terms of the quadratic objective and 16 bisections. The \href{https://github.com/dorukyksl/erdos-982-general-bound/blob/v1.2/outputs/paralel58son/kesir.py}{rational implementation} locates the derivative zero between breakpoints and uses 17 bisections. They split boxes in eight and two respectively. The computations reject 23,535 and 7,025 terminal boxes, covering the whole closed cube in each case. No box remains. Thus the supposed polygon cannot occur, proving the bound by integrality. $\square$
+
+From the repository root run
+
+\begin{verbatim}
+python3 -B outputs/paralel58son/tekrar.py
+\end{verbatim}
+
+\section*{\textcolor{teal}{10}\quad Formal verification}
+The \href{https://github.com/dorukyksl/erdos-982-lean/tree/192b3ab9886000a32c1420cd569696627e0f17a3}{formal proof archive} contains the complete Lean 4 development. The main theorem \texttt{Pinned41508.realBound} takes $n\ge3$ points of the real Euclidean plane and one orientation condition. Every increasing triple in the cyclic labelling must have positive determinant or every such triple must have negative determinant. The output is a vertex whose number of distinct distances to the other vertices is at least $(41508/100000)n-1/2$. Integrality gives the ceiling. The separate development of \texttt{Contact59.realBound} for Appendix B is linked from the manuscript repository.
+
+For $0.41508$, \texttt{Contact59.obtainThree} constructs a contact configuration under a contrary assumption. The proof includes $n\ge35$, the two-fifths estimate in this range, a common centre, coverage and the individual support bounds. The arithmetic of the short branch is formalized in \texttt{Short59.short\_from\_raw}. For the long branch \texttt{Scale59.noLongModel} excludes all the parameters under the stated model inequalities. The short and long cases are closed in \texttt{ShortBlock59.impossible} and \texttt{ArcDisk59.Twin.longImpossible}, respectively. The exact cuts used for the short branch may differ by one row from the choices in the exposition. Both calculations include the corresponding rounding loss.
+
+The third calculation uses a binary tree with 10,907 terminal boxes. Each leaf records a trial and four nonnegative tangent weights for the positive-part squares. For $i,j,k,w\ge0$, with $C_0=C(0)$ and $G_0=D(0)-C(0)/6$ denoting the arguments in (S1) evaluated at $d=0$, a simultaneous lower bound for the minimum is
+\begin{equation*}
+\begin{aligned}
+ &2iA-i^2+2(2jB-j^2)+\tfrac56(2kC_0-k^2)+\tfrac32(2wG_0-w^2)\\
+ &\qquad -\tfrac1{20}(i+4j+\tfrac56 k+\tfrac54 w)^2 .
+\end{aligned}
+\end{equation*}
+Indeed apply $v_+^2\ge2tv-t^2$ to each square and minimize the resulting quadratic in $d$. The integer tests are checked with Lean's kernel. The map from the integers to the real inequalities and the coverage of closed boxes are also proved. The code used to find the witnesses is outside the trusted mathematical argument.
+
+\textbf{Closing the geometric reduction.} The theorem \texttt{Standard59.standard} orders the three contacts and arranges the two arms. The same relabelled polygon is used in the two branches. The construction of the outside lists, the common-arc overlap and the assignments of internal chords are part of the proof. A case split on the existence of an exclusive vertex on $YZ$ at distance at least $b_Y/2$ now gives the result without a geometric reduction hypothesis.
+
+\textbf{A formulation without labels.} For a finite set $S$ in the Euclidean plane, \texttt{Hull59.pinned} assumes $|S|\ge3$ and
+\[
+  a\notin\operatorname{conv}(S\setminus\{a\})\quad\text{for every }a\in S.
+\]
+It returns a point $a\in S$ with at least $\lceil(41508/100000)|S|-1/2\rceil$ distinct distances to the other points. A strict separating functional at each point is obtained by separation from the compact convex hull of the remaining points. Sorting the other points in the resulting coordinates yields a cyclic order. This step is proved in the formalization.
+
+The \href{https://github.com/dorukyksl/erdos-982-lean/tree/192b3ab9886000a32c1420cd569696627e0f17a3}{Lean project} makes both statements available for inspection. The arithmetic certificate uses ordinary kernel reduction. The dependencies reported for the theorems are propositional extensionality, classical choice and quotient soundness. A separate comparison file presents the target statements for checking against the proved declarations.
+\clearpage
+\section*{Appendix A. A preliminary bound for all orders}
+
+\textbf{Claim.} Write $d_p$ for the number of distinct positive distances from $p$ to the other vertices of a strictly convex planar $n$-gon, and $K=\max_p d_p$. For $n\ge4$ we have $K\ge\lceil 2n/5\rceil$.
+
+\subsection*{A.1. Counting changes of order}
+
+Let $T=\sum_p d_p$. Each positive distance at a vertex determines a class of targets. Sum over classes, retaining the vertex as part of the index. If a class has size $r$, it contributes $\binom r2$ to the number $Z$ of equal-distance pairs with a specified vertex as observer. Let $S$ count classes of size one, and let $H$ be the sum of $\binom{r-2}{2}$ over classes with $r\ge4$.
+
+For a side $pq$, let $I_{pq}$ count unordered pairs of vertices whose distances have strictly opposite orders at $p$ and $q$. The side's own endpoints can occur in the pair. Put $B=\sum I_{pq}$ over all sides. For fixed targets their perpendicular bisector meets the boundary exactly twice. It cuts the interior because the two targets are in opposite open half-planes. Each intersection is either a tie at a vertex or a strict reversal on an open side, since the difference of squared distances is affine in the observer. Consequently $B+Z=n(n-1)$. Now $\binom r2=2r-3+(r-2)(r-3)/2$ and $\sum r=n(n-1)$ give
+\begin{equation*}
+3T=n(n-1)+B+S+H.
+\end{equation*}
+\subsection*{A.2. A side of the polygon}
+
+Exclude $p,q$ from the target list temporarily. Rank the other targets by their two distances, using the ranks in the full positive lists at $p$ and $q$, increasing from one. The $n-2$ rank pairs are distinct. Two points with both distances equal would lie on opposite sides of the line $pq$, whereas all remaining vertices lie on the same side.
+
+Let $J$ count reversals on this reduced list. Delete one target per reversal, allowing repeated deletions of the same target. The remaining pairs form a chain in the coordinatewise order. Their coordinate sums are distinct integers between $2$ and $d_p+d_q$. If cell $(1,1)$ is unoccupied, sum $2$ cannot occur. Let $\epsilon$ be the indicator of this condition. Thus
+\begin{equation*}
+n-2-J\le d_p+d_q-1-\epsilon.
+\end{equation*}
+Put $C(p,q)=\#\{z\ne p,q: |pz|<|pq|\}$ and $c_{pq}=C(p,q)+C(q,p)$. The reversals involving an endpoint of the side are exactly $1+c_{pq}$. Adding them back and summing gives
+\begin{equation*}
+ I_{pq}\ge n-d_p-d_q+c_{pq}+\epsilon,\qquad
+ 5T\ge 2n^2-n+S+H+\sum_{pq}(c_{pq}+\epsilon_{pq}).
+\end{equation*}
+\subsection*{A.3. Paying for the exceptional sides}
+
+Call a side exceptional if its summand vanishes. It is shortest at both endpoints, and cell $(1,1)$ supplies an equilateral triangle $pqx$ of side $d=|pq|$. This third vertex is unique. If $x$ is adjacent to either endpoint, the triple is consecutive. Its middle vertex has exterior turn $120^\circ$. All turns are positive and total $360^\circ$, so at most two vertices can play this role for $n\ge4$. Each accounts for at most two exceptional sides. Set aside these at most four sides.
+
+For every remaining exceptional side, denote the neighbors of $x$ by $r,s$ in the order that gives the fan $r,p,q,s$ at $x$. If $|xr|\le d$, then $|pr|\ge d$ implies
+\begin{equation*}
+ \cos\angle rxp=\frac{|xr|^2+d^2-|pr|^2}{2|xr|d}\le\frac12.
+\end{equation*}
+Likewise $|xs|\le d$ would give $\angle qxs\ge60^\circ$. Both cannot hold because $\angle pxq=60^\circ$ and the interior angle at $x$ is less than $180^\circ$. Assign $pq$ to a longer incident side, say $xr$, at its endpoint $x$. That side is nonexceptional.
+
+If $k>0$ such assignments arrive at $xr$ from $x$, their $k$ distinct sides avoid $x$. They lie in a path and therefore use at least $k+1$ vertices, all strictly closer to $x$ than $r$ is. Hence $C(x,r)\ge k+1$. Assignments at the other endpoint are counted in $C(r,x)$. Each nonexceptional side thus contributes at least one plus its number of assignments, even if it receives none. The sum over the sides is at least $n-4$. Consequently $5T\ge 2n^2-4$. For $n\ge5$, $5K\ge 2n-4/n$ and integrality give $5K\ge 2n$. For $n=4$ the same estimate gives $5K\ge7$, hence $K\ge2$. This proves the claim.
+
+\section*{Appendix B. A closed bound from three contacts}
+We give the scalar argument for the result proved in Lean. Suppose that
+\[
+K\le \frac{17-2\sqrt6}{30}n-\frac12+\frac{\sqrt6}{12}.
+\]
+This implies $2K<n$. Choose three contacts as in Section 1. At one of them the near count satisfies $h\ge n/3$ by coverage. Write $b=n-h$ and $d=n-2K-1$. We have $b\ge 1$ and $d\ge0$. For $n\ge4$ Appendix A gives $b\le 2n/3\le2K$ and $n=3$ is immediate. The proof of (3) allows $b=2K$ too, since its second-level starting threshold is then zero.
+
+Let $t,u$ be the near arm counts. The two first-level positive parts in (3) have sum at least $2b-2K+t+u=b+d$. The second-level positive parts have sum at least $2b-4K+2(t+u)=2d$. Applying Cauchy's inequality twice gives
+\[
+ (b+d)^2+4d^2\le 2b(b-1),\qquad
+ (5d+b)^2\le6b^2-10b<6(b-5/6)^2.
+\]
+The rightmost square has positive square root $\sqrt6(b-5/6)$. Thus
+\[
+ 5(n-2K-1)<(\sqrt6-1)b-5\sqrt6/6
+ \le (\sqrt6-1)2n/3-5\sqrt6/6,
+\]
+contradicting the displayed assumption. $\square$
+
+\section*{Related work and disclosure}
+The single-vertex question concerns the largest number of distinct distances seen at one vertex. For earlier lower bounds see \href{https://arxiv.org/abs/1207.1266}{Nivasch, Pach, Pinchasi and Zerbib} and \href{https://scottkom.com/assets/articles/Kominers_Distinct_Distances_from_a_Vertex.pdf}{Kominers}. The coefficient $0.41508$ in the theorem exceeds the uniform coefficient $0.41$ stated in \href{https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/01-General-Bounds/GeneralBounds.tex}{Puniru's December 2026 note}. Both works count changes of order along the boundary. The argument here is independent of the separate proposed large-order theorem in that repository.
+\par The original two exact computations for the main bound are available in \href{https://github.com/dorukyksl/erdos-982-general-bound/tree/v1.2}{version 1.2}. Version 1.3 adds the unified text and further formal verification. Both bounds have Lean proofs. The earlier versions contained only partial formal checks for the stronger bound. Neither a priority determination nor external peer review is claimed.
+\end{document}
