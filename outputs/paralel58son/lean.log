@@ -1,0 +1,17 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Outside58.lean 9ba6c9c0d60e38be9a31f19d85fa3e2ff8b11fb68c794c471a0cee181ee1b684
+'Outside58.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.leftGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.rightGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.firstOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.finiteFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.sharedMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.outsideStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.outsideIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside58.outsideJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS

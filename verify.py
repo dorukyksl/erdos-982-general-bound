@@ -7,7 +7,7 @@ def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 for line in (root/'SHA256SUMS').read_text().splitlines():
     digest,item=line.split('  ',1)
     if sha(root/item)!=digest:raise ArithmeticError('File mismatch: '+item)
-for folder in ('paralel57','paralel57g','paralel57h','paralel57i','paralel57j','paralel58'):
+for folder in ('paralel57','paralel57g','paralel57h','paralel57i','paralel57j','paralel58','paralel58g','paralel58son'):
     p=root/'outputs'/folder
     with tempfile.TemporaryDirectory() as work:
         for f in [*p.glob('*.py'),*p.glob('*.json')]:shutil.copyfile(f,Path(work)/f.name)
@@ -24,4 +24,8 @@ assert ' '.join(lean.split())==tree(json.loads((p/'agac.json').read_text()))
 log=(p/'lean.log').read_text()
 for f in ('Grid57.lean','Numbers57.lean'):assert sha(p/f) in log
 assert log.rstrip().endswith('PASS') and 'sorry' not in log and 'error:' not in log
+p=root/'outputs/paralel58son'
+log=(p/'lean.log').read_text()
+assert sha(p/'Outside58.lean') in log and log.rstrip().endswith('PASS')
+assert log.count('depends on axioms:')==13 and 'sorry' not in log and 'error:' not in log
 print('PASS. Tree and Lean hashes match. This command does not compile Lean or verify the geometric arguments.')

@@ -1,0 +1,6 @@
+I  | Tamsayı uç işaretleri ve iki kesim kaybı geçti.
+I | Tamsayı, sekizli bölme [682, 4684, 791, 17378, 3362] hacim 1/64
+II | Kesirli kök ve iki sonlu düzeltme işareti geçti.
+II | Kesirler, ikili bölme [136, 668, 68, 164, 201, 5788, 7024] hacim 1/64
+Coefficient increase in percentage points over v1.0 49/500 0.098
+PASS

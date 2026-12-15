@@ -1,16 +1,20 @@
-# A 0.41488 lower bound for pinned distances in convex polygons
+# A 0.41508 lower bound for pinned distances in convex polygons
 
 **Doruk Yüksel · 15 December 2026 · Research preprint for independent review**
 
 Let $P$ be any set of $n\ge3$ points in strictly convex position in the real Euclidean plane. Write $D_p$ for the number of distinct positive distances from $p$ to other points of $P$. The proposed bound is
 
 $$
-\boxed{\max_{p\in P}D_p\ \ge\ \left\lceil\frac{41488}{100000}n-\frac12\right\rceil.}
+\boxed{\max_{p\in P}D_p\ \ge\ \left\lceil\frac{41508}{100000}n-\frac12\right\rceil.}
 $$
 
 For example, the bound gives at least 415 distinct distances from some vertex of every convex 1,000-gon. The conjecture in [Erdős Problem #982](https://www.erdosproblems.com/982) asks for 500 in this example. The full problem remains open in this work.
 
 ## Proof and reproducibility
+
+**Version 1.2.** [New proof and short case (PDF)](Yuksel-41508-Outside.pdf) · [Proof of the 0.41508 bound](OUTSIDE.md) · [Short case](SHORT.md)
+
+Vertices near one support force extra equalities among the outside targets of the other supports. The two counts at these supports remain separate. The short case uses eight quadratic comparisons, checked by [symbolic calculation](outputs/paralel58g/ilk.py) and [rational elimination](outputs/paralel58g/ikinci.py). For the other case, [integer](outputs/paralel58son/tam.py) and [rational](outputs/paralel58son/kesir.py) calculations cover the real parameter region in 23,535 and 7,025 terminal boxes. See the [run log](outputs/paralel58son/denetim.log), [selected real inequalities in Lean 4](outputs/paralel58son/Outside58.lean) and [Lean log](outputs/paralel58son/lean.log).
 
 **Version 1.1.** [New English addendum (PDF)](Yuksel-41488-Addendum.pdf) · [Proof of the 0.41488 bound](ADDENDUM.md) · [Shared arc lemma](SHARED.md)
 
@@ -37,17 +41,18 @@ For the integer calculation alone, using Lean 4.36.0, run
 lean -j2 outputs/paralel57/Grid57.lean
 ~~~
 
-To compile both Lean files, supply a built Mathlib checkout at revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and the Lean 4.36.0 binary directory.
+To compile all included Lean files, supply a built Mathlib checkout at revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and the Lean 4.36.0 binary directory.
 
 ~~~sh
 python3 -B outputs/paralel57/lean.py --mathlib /path/to/mathlib --bin /path/to/lean/bin
+python3 -B outputs/paralel58son/lean.py --mathlib /path/to/mathlib --bin /path/to/lean/bin
 ~~~
 
-**Scope.** The geometry and the interpretation of the certificate are written arguments. The Lean files check the finite tree computation and selected real inequalities for version 1.0. The new addendum uses two exact Python checks. A formal proof from planar geometry to the stated theorem is still outstanding. Critical review, including attempts to break the geometric reduction, is invited.
+**Scope.** The geometry and the interpretation of the certificate are written arguments. The Lean files check the finite tree computation and selected real inequalities for version 1.0, and 13 real inequalities and identities for version 1.2. The new interval computations use exact Python arithmetic. A formal proof from planar geometry to the stated theorem is still outstanding. Critical review, including attempts to break the geometric reduction, is invited.
 
 ## Context and disclosure
 
-The problem concerns the maximum at a single vertex. See [Nivasch, Pach, Pinchasi and Zerbib](https://arxiv.org/abs/1207.1266), [Kominers](https://scottkom.com/assets/articles/Kominers_Distinct_Distances_from_a_Vertex.pdf), and [Puniru's December 2026 note, Theorem 1.1](https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/01-General-Bounds/GeneralBounds.tex#L52-L59). The coefficient 0.41488 exceeds the 0.41 coefficient stated in that last uniform bound. Puniru's [separate large-order manuscript](https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/05-Large-Orders-Working-Paper/REVIEW.md) proposes a stronger asymptotic result. This proof does not rely on that manuscript. No priority claim or external peer review is implied.
+The problem concerns the maximum at a single vertex. See [Nivasch, Pach, Pinchasi and Zerbib](https://arxiv.org/abs/1207.1266), [Kominers](https://scottkom.com/assets/articles/Kominers_Distinct_Distances_from_a_Vertex.pdf), and [Puniru's December 2026 note, Theorem 1.1](https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/01-General-Bounds/GeneralBounds.tex#L52-L59). The coefficient 0.41508 exceeds the 0.41 coefficient stated in that last uniform bound. Puniru's [separate large-order manuscript](https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/05-Large-Orders-Working-Paper/REVIEW.md) proposes a stronger asymptotic result. This proof does not rely on that manuscript. No priority claim or external peer review is implied.
 
 Doruk Yüksel directed the investigation. OpenAI ChatGPT and Codex, including parallel agents, developed mathematical arguments, prepared text, implemented checks and assisted with internal review. The computations are reproducible. The human author does not claim independent personal verification of every step.
 
