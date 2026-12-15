@@ -10,6 +10,8 @@ $$
 
 For example, the bound gives at least 415 distinct distances from some vertex of every convex 1,000-gon. The conjecture in [Erdős Problem #982](https://www.erdosproblems.com/982) asks for 500 in this example. The full problem remains open in this work.
 
+[Publication times and signed receipts](timestamps/README.md) · [Full Lean proof of the separate 0.4032 bound](https://github.com/dorukyksl/erdos-982-lean/tree/d7f19e7df105cce5c71bdb3184244441ff016d75)
+
 ## Proof and reproducibility
 
 **Version 1.2.** [New proof and short case (PDF)](Yuksel-41508-Outside.pdf) · [Proof of the 0.41508 bound](OUTSIDE.md) · [Short case](SHORT.md)

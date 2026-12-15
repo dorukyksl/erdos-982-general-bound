@@ -1,0 +1,63 @@
+{
+  "author": "Doruk Yüksel",
+  "other_theorems": [
+    {
+      "sha256": "3f3bc9a9ff62cecad97b817f32fba43c2000e8752f7b4ef666f991906346eaa1",
+      "source_archive": "Erdos982-Lean4-252-625.zip",
+      "statement": "K >= ceil(252 n / 625 - 1/2)"
+    },
+    {
+      "sha256": "c31f856fc31db258a809d6e5b1d612d556afd3d1dd79b8645df13bda75823c4c",
+      "source_archive": "Erdos982-Lean4-127-315.zip",
+      "statement": "K >= ceil(127 n / 315 - 1/2)"
+    },
+    {
+      "file": "Bound46.lean",
+      "sha256": "4c87ccab9bea9a0f0079eed510b4943a13c28dfb9078ad2ddbebe1569b85ee35",
+      "statement": "K >= ceil(252 n / 625 - 1/2)",
+      "theorem": "AuditPin46.realBound"
+    }
+  ],
+  "releases": [
+    {
+      "claim": "K >= ceil(0.4141 n - 1/2)",
+      "commit": "0cd2b896cf73a6c8b64fbf52dce163195b369ff1",
+      "files": {
+        "Erdos982-4141-v1.0.zip": "bb67098a36df86b45011a9ee0b96717fb4d763ec823e9f4e73e58cc34e267c3f",
+        "Yuksel-4141.pdf": "85985d41f01ad9e5b78d8c23a3ec1bf0f751abffb42dd2747bde2751aa238921"
+      },
+      "github_published_at_utc": "2026-12-15T16:20:51Z",
+      "scope": "Written proof with exact checks. Partial Lean verification only.",
+      "version": "v1.0"
+    },
+    {
+      "claim": "K >= ceil(0.41488 n - 1/2)",
+      "commit": "e4a90c9bb272fc76baff17c5c9448bff592a74c7",
+      "files": {
+        "Erdos982-41488-v1.1.zip": "73afba34aaa6cdef39c3cf71e83a160359e8119040c7f691dcfb925f21976692",
+        "Yuksel-4141.pdf": "85985d41f01ad9e5b78d8c23a3ec1bf0f751abffb42dd2747bde2751aa238921",
+        "Yuksel-41488-Addendum.pdf": "b8bddb4b815052b7013accdaf8dd74445a184d5e8e5d900794abc5d2bb08da8e"
+      },
+      "github_published_at_utc": "2026-12-15T16:41:52Z",
+      "scope": "Written proof with exact checks. Partial Lean verification only.",
+      "version": "v1.1"
+    },
+    {
+      "claim": "K >= ceil(0.41508 n - 1/2)",
+      "commit": "b6af0c2142694c2f5069617cfc31c7a0fff0a052",
+      "files": {
+        "Erdos982-41508-v1.2.zip": "ee8efbf950b7c947b44fb0cb0575cb4126778327805e0a58032015224c428c4d",
+        "Yuksel-4141.pdf": "85985d41f01ad9e5b78d8c23a3ec1bf0f751abffb42dd2747bde2751aa238921",
+        "Yuksel-41488-Addendum.pdf": "b8bddb4b815052b7013accdaf8dd74445a184d5e8e5d900794abc5d2bb08da8e",
+        "Yuksel-41508-Outside.pdf": "2450190697e4eb26964e9668b44ea62c0976d4986c65472032460819428caf14"
+      },
+      "github_published_at_utc": "2026-12-15T17:05:24Z",
+      "scope": "Written proof with exact checks. Partial Lean verification only.",
+      "version": "v1.2"
+    }
+  ],
+  "repository": "https://github.com/dorukyksl/erdos-982-general-bound",
+  "scope": "All n >= 3, strictly convex real polygons. K is the maximum pinned positive distance count. Dates below are release dates from GitHub, not the dates of discovery. The separate cryptographic receipt dates this manifest.",
+  "title": "Erdős #982 / pinned distances in convex polygons",
+  "unpublished_supporting_files_index_sha256": "d0c2d99f486cdd212b51f1ec94092f66941378b0207af50d85a1da8a88e1e8bc"
+}
