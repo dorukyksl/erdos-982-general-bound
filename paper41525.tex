@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,geometry,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm}
+\definecolor{teal}{HTML}{075D60}
+\definecolor{pale}{HTML}{EDF5F4}
+\definecolor{ink}{HTML}{192B37}
+\hypersetup{pdftitle={A 1661/4000 lower bound for pinned distances in convex polygons},pdfauthor={Doruk Yüksel},pdfsubject={Erdos problem 982. A formal proof in Lean 4}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\newcommand{\repo}{https://github.com/dorukyksl/erdos-982-lean}
+\newcommand{\noteurl}{https://github.com/dorukyksl/erdos-982-general-bound}
+\newcommand{\source}[1]{\href{\repo/blob/v1.2/PinnedProof/#1.lean}{\texttt{#1}}}
+\newcommand{\script}[1]{\href{\noteurl/blob/v1.4/verification/41525/#1.py}{\texttt{#1.py}}}
+\newcommand{\sect}[2]{\section*{\textcolor{teal}{#1}\quad #2}}
+\newcommand{\parthead}[1]{\par\medskip{\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\pp}[1]{\left(#1\right)_+}
+\newcommand{\sq}[1]{\left(#1\right)_+^2}
+\newcommand{\E}{\mathcal P}
+\newcommand{\tgt}{\left\lceil\frac{1661}{4000}n-\frac12\right\rceil}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ruleline}{\par{\color{teal}\hrule height .7pt}\vspace{4pt}}
+\makeatletter
+\def\ps@edition{\def\@oddhead{\small\sffamily\color{teal}PINNED DISTANCES\hfill DORUK YÜKSEL}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{teal}ERD\H OS 982\quad / \quad PREPRINT 1.4\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\sffamily\small\bfseries\color{teal} ERD\H OS PROBLEM 982 \hfill RESEARCH PREPRINT\quad / \quad V1.4\par}
+\vspace{11pt}
+{\LARGE\bfseries A 1661/4000 lower bound for pinned distances\\[4pt] in convex polygons\par}
+\vspace{8pt}
+{\large Doruk Yüksel}\hfill 17 December 2026\par
+\ruleline
+\textbf{Abstract.} For a finite planar set in strictly convex position we improve the coefficient in our preceding bound from $0.41508$ to $0.41525$, retaining the additive term $-1/2$ before rounding. We keep separate contributions from two lists of outside observers and refine the treatment of the opposite orientation. A finite cover with 156,929 terminal boxes certifies the remaining real inequalities. Lean 4 checks the geometric reductions and the certificate for both ordered polygons and unordered finite sets.
+
+\sect{1}{The result}
+Let $\E\subset\R^2$ be finite. For $p\in\E$, put
+\[
+D_p=\big|\{\,\|p-q\|:q\in\E\setminus\{p\}\,\}\big|,\qquad K=\max_{p\in\E}D_p .
+\]
+\par\begingroup\setlength{\fboxsep}{10pt}
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\textbf{Theorem 1.} If $n=|\E|\ge3$ and every $p\in\E$ lies outside the convex hull of $\E\setminus\{p\}$, then
+\[
+K\ \ge\ \tgt .
+\]}}\par
+\endgroup
+
+The conjecture asks for $K\ge\lfloor n/2\rfloor$. A regular $n$-gon attains that value. Our result is a uniform lower bound. It leaves the general conjecture open.
+
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+$n$ & Previous formula & Theorem 1 & Conjectured bound\\
+\midrule
+112 & 46 & 47 & 56\\
+1,000 & 415 & 415 & 500\\
+10,000 & 4,151 & 4,152 & 5,000\\
+100,000 & 41,508 & 41,525 & 50,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two ceiling formulas first differ at $n=112$. The table compares guarantees and makes no optimality claim for any of the displayed orders.
+
+\textbf{How to read this paper.} The complete proof is the accompanying \href{\repo/releases/tag/v1.2}{Lean development}. This note gives the mathematical argument, identifies the formal lemmas used for the detailed reductions and explains the independent arithmetic checks. Links in the text point to specific source files. The preceding \href{\noteurl/releases/tag/v1.3}{version} gives further background on the counting method.
+
+\clearpage
+\sect{2}{From a point set to three contacts}
+\parthead{Ordering and the initial bound}
+Write $c=1661/4000$, $x=0.415312$ and $\nu=1/n$. Decimals denote exact rationals. Suppose for contradiction that $K<cn-1/2$. Strict separation of a point from the compact convex hull of the other points gives a linear functional uniquely maximized there. Using these functionals, \source{Hull61} and \source{Exposed59} construct a cyclic labelling. Reflection interchanges the orientations without changing any distances. Squaring preserves the number of distinct nonnegative lengths.
+
+The preliminary estimate used in \source{Standard59} is $5K\ge2n$ in the range where the contact argument is needed. The small orders are handled in that reduction. To see the relevance of the cutoff, $2n/5\ge cn-1/2$ for $n\le32$, and $\lceil 2n/5\rceil=14$ for $n=33,34$. A triangle already has $K\ge1$. Thus a surviving counterexample has $n\ge35$, and
+\[
+0<\nu\le1/35,\qquad 2/5\le K/n<c-\nu/2. \tag{1}
+\]
+
+\parthead{The smallest enclosing disk}
+Its centre belongs to the convex hull of the contacts. Otherwise a sufficiently small displacement towards their convex hull decreases the largest distance. The finitely many noncontacts retain strict slack. With two antipodal contacts, the longer of the two boundary paths between them has at least $n/2$ edges. From one endpoint the distances along this path strictly increase, by the angle argument below. This contradicts (1).
+
+In the absence of an antipodal pair, triangulate the contact polygon. Its centre cannot lie on a diagonal, so a triangle of contacts contains the centre strictly inside. Its angles are acute. Label its vertices $X,Y,Z$ so that
+\[
+|XY|\le |XZ|\le |YZ|.
+\]
+Thus $X$ has a largest angle by construction. The proof does not prescribe which input vertex has this role. One orientation and cyclic shift give indices $0,r,l$ for $X,Z,Y$, respectively. The formal contact reduction and ordering are used by \source{Standard59} and \source{LongGeometry}.
+
+\parthead{The three arcs}
+For distinct contacts $P,R,S$, the arc $PR$ avoids $S$. An intermediate vertex $v$ is in the disk on the opposite side of $PR$ from $S$. The inscribed angle theorem, or extension from $P$ through $v$ to the circle, gives $\angle PvR\ge\pi-\angle PSR>\pi/2$. For three ordered vertices of the arc, the angle at the middle one contains the angle there subtended by $P,R$. Hence the distances from an arc vertex in either single direction increase strictly. The same proof with a weak right angle applies to a diameter.
+
+Let $b_P$ denote the altitude from $P$ in the triangle. A vertex is \emph{near} $P$ if its distance to $P$ is less than $b_P$, and \emph{exclusive} to $P$ if it is near $P$ alone. Every intermediate vertex $v$ of $PR$ is outside for $S$ and near at least one of $P,R$. Indeed
+\[
+|Pv|^2+|Rv|^2<|PR|^2<b_P^2+b_R^2.
+\]
+The last comparison follows from $\sin^2 P+\sin^2 R=1+\cos S\cos(P-R)>1$, using contact names for angles.
+
+\clearpage
+\sect{3}{Where repeated distances enter}
+Fix a contact $P$. The two near portions on its adjacent arcs are initial segments by monotonicity. Including $P$, they contain $h=1+t_1+t_2$ labels. Put $b=n-h$ and call the other $b$ targets outside. If $a_p$ counts distinct positive distances from a near vertex $p$ to the outside targets, then
+\[
+a_P\le K-\max(t_1,t_2),\qquad a_{p_i}\le K-(t-i) \tag{2}
+\]
+on an arm $P,p_1,\ldots,p_t$. In fact, for a later near vertex $y$ on the same arm and any outside target $z$, crossing diagonals give
+\[
+ |Py|+|p_i z|>|Pz|+|p_i y|.
+\]
+Since $|Py|<|Pz|$, each of the $t-i$ distinct forward distances is shorter than every outside distance.
+
+\parthead{One intersection per outside pair}
+The perpendicular bisector of two outside targets meets each open boundary path between them once. The endpoints are strictly separated and the squared distance difference is affine. On the path containing the near vertices the event is an equality at a vertex or a strict reversal along an open edge. Consequently the following charges together have budget $\binom b2$.
+
+\begin{enumerate}
+\item A near observer $p$ contributes at least $(b-a_p)_++(b-2a_p)_+$ equal pairs. A class of size $j$ contributes $\binom j2\ge(j-1)_++(j-2)_+$.
+\item Consecutive near observers $p,q$ contribute at least $(b+1-a_p-a_q)_+$ reversals. The two ranks of an outside target determine it uniquely, since equal distances to both observers would force two targets to be reflections across a supporting line. Remove one endpoint of every reversal. The remaining rank pairs are ordered coordinatewise, hence have distinct coordinate sums. There are at most $a_p+a_q-1$ such sums.
+\item List the outside vertices consecutively as $v_1,\ldots,v_b$. At $v_i$ count equal pairs among the earlier targets, and separately among the later targets. This contributes at least $(i-1-K)_++(b-i-K)_+$. The sum is $s(s-1)$ for $s=(b-K)_+$. These observers lie on the selected boundary path for the pairs counted.
+\end{enumerate}
+
+Here $u_+=\max(u,0)$. None of these charges shares its intersection with another charge for the same pair. See \source{Bisector59}, \source{Joint59} and \source{OutsideRows} for the discrete proofs.
+
+\parthead{An exhaustive split}
+On the open arc $YZ$, test whether some $v$ satisfies
+\[
+             |Zv|\ge b_Z,\qquad 2|Yv|\ge b_Y.                 \tag{3}
+\]
+The long case includes equality. Its complement is the short case. The split in \source{Pinned41525} uses exactly this proposition on the same ordered triangle in both branches.
+
+\clearpage
+\sect{4}{The short case}
+Assume (3) fails. The proof also tests the reversed condition $|Yv|\ge b_Y$, $2|Zv|\ge b_Z$ on the same arc. If this too fails, one may use the contact with the larger near count among $Y$ and $Z$. The reflected estimate is needed when that contact is $Z$. The formal steps are \code{doubleEnd} in \source{ShortY61} and \code{fromZ} in \source{ShortMirrored61}. The case distinction is assembled in \source{ShortEnd59}.
+
+If the reversed condition holds, the two open arcs at $X$ have different radius bounds. On $XY$, a vertex outside for $Y$ has distance less than $b_X/8$ from $X$. On $XZ$, a vertex outside for $Z$ has distance less than $b_X/4$ from $X$. These are \code{xyEighth} and \code{xzQuarter} in \source{ShortAngle61}. The factors 64 and 16 in the code arise from squaring. Keeping this asymmetry allows the additional forward lengths in \source{ShortFar61} to be used together with the protected lengths in \source{ShortGuard61}.
+
+\parthead{A checkable terminal inequality}
+Let $P,H$ denote the fractions near $X,Y$ respectively, and $U$ the fraction exclusive to $X$, including $X$. Write $u=U-\nu$. The arm imbalances at $X,Y$ are $a,b$ in the signed conventions of \source{ShortJoin61} and \source{ShortTwin59}. Write $d$ for the normalized initial segment difference called \code{fracX} in \source{ShortJoin61}. The bounds used in the terminal comparison are
+\[
+ .233\le u\le .242,\qquad .32\le P\le x,\qquad 0\le d\le x-.233. \tag{4}
+\]
+The subtraction of $\nu$ removes the contact itself from the exclusive fraction. The reduction from (2) to these inequalities, including the integer cuts, is in \source{ShortY61}, \source{ShortX61} and the proof of \code{finishX}.
+
+For an independent check it is convenient to write the final necessary inequalities as $F_Y<0$ and $F_X\le0$. Use the following functions, with $c,x$ as in Section 2.
+\[
+\begin{aligned}
+B(t)&=(1-c-t/2)^2+(1-2c)^2-(1-t)^2/2,\\
+R_1&=(H-b)/4-(x-1+u+H),& R_2&=1/2-c-b/2-(x-1+u+H),\\
+Q_1&=(H+b)/4-d,& Q_2&=1/2-c+b/2-d.
+\end{aligned}
+\]
+For brevity put $L(v,s)=2vs-s^2$, the tangent to the square at $s$. Then
+\[
+\begin{aligned}
+F_Y={}&B(H)+5b^2/4+R_1^2+2L(\min(R_1,R_2),.039)\\
+ &+L(Q_1,.018)+2L(\min(Q_1,Q_2),.013).
+\end{aligned}
+\]
+The implementation in \source{ShortCert61} first bounds this expression below by a polynomial in $u,d$ and combines that polynomial with the second inequality. The next page describes a separate verification avoiding that intermediate polynomial.
+
+\clearpage
+\sect{5}{An independent quadratic calculation}
+Put $q=P-u$, $G=5((P+a)/2-d)$ and $f=.36$. With the same tangent notation let
+\[
+\begin{aligned}
+ A_1&=(P+a)/4, & A_2&=1/2-c+a/2,\\
+ V_1&=(P-a)/4-q+d, & V_2&=1/2-c-a/2-q+d,\\
+ C_X&=G\left(f A_1+(1-f)\min(A_1,A_2)\right)
+           -\frac{G^2}{9}\left(f^2+\frac{(1-f)^2}{2}\right).
+\end{aligned}
+\]
+The second expression in the terminal comparison is
+\[
+\begin{aligned}
+ F_X={}&\tfrac94\left(B(P)+\tfrac34 a^2+L(V_1,.038)
+              +2L(\min(V_1,V_2),.026)\right)\\
+ &+c^2-2c+\tfrac12+(2-3c)u+(c-3u)q+d(d-q)\\
+ &+C_X+\tfrac54 L(d-a,.074).
+\end{aligned}
+\]
+We check that $4.2 F_Y+F_X$ is strictly positive wherever (4) holds. This contradicts the two necessary inequalities. There are four minima, so substituting each possible choice creates sixteen quadratic polynomials. Proving positivity on the entire box for every choice also covers a tie in any minimum.
+
+\parthead{How the arithmetic can be reproduced}
+Homogenize each polynomial in the ordered variables $(H,b,a,u,P,d,1)$, replacing the last coordinate by a variable. Its symmetric matrix $M$ can be recovered from evaluations on basis vectors and their pairwise sums. In \script{matrix} we eliminate the first three variables by successive Schur complements, checking that every eliminated diagonal entry is positive. Completing a square shows at each step that the resulting form is a lower bound.
+
+Write $N$ for the remaining matrix in coordinates $(u,P,d,1)$ and $v_1,\ldots,v_8$ for the vertices of (4), each extended by 1. Every vector $v$ from this box is a convex combination $\sum_i\alpha_i v_i$. Thus
+\[
+ v^{\mathsf T}Nv=\sum_{i,j}\alpha_i\alpha_j v_i^{\mathsf T}Nv_j
+             \ \ge\ \min_{i,j} v_i^{\mathsf T}Nv_j .
+\]
+All $16\cdot8^2=1,024$ ordered comparisons are rational. The smallest value over them is
+\[
+                    \frac{47263886363939}{17858000000000000}>0 .
+\]
+Checking only the eight diagonal values would not justify this inference. The Lean proof instead uses explicit polynomial identities and comparisons in \source{ShortCert61}. Its closing statements are \code{Yend} and \code{Xend}.
+
+\clearpage
+\sect{6}{The long case and the outside observers}
+Now suppose (3) holds. Let $Y_0,Z_0$ be the fractions near $Y,Z$ and let $\rho$ be the fraction near both of them. The fraction exclusive to $X$ is
+\[
+ U=1-Y_0-Z_0+\rho.
+\]
+Use two nested blocks about $X$. The smaller is the exclusive block. Write $e$ for the increase in normalized size to the larger block, and $\ell$ for the remainder of the near block. Thus the three sizes are $U$, $U+e$, $U+e+\ell$. The letter $e$ here is a variable. The improved finite bound used in the formal reduction is
+\[
+                       U+e+\ell+\nu\le x.                 \tag{5}
+\]
+This page uses fresh notation for the long case.
+
+\parthead{Passing from geometry to a model}
+The code \source{ArcTwin59} forms the two ordered data sets on the common arc. The proof in \source{RealLong61} constructs the block counts and the inequalities of \source{Model59}. For example, with $s$ the size of one block as a fraction of $n$, $d$ the remaining fraction in the near block and $\Delta$ its signed arm parameter, the block constraint has the form
+\[
+\begin{aligned}
+ F_c(s,d)&=c^2-2c+\tfrac12+(2-3c)s+(c-3s)d-d^2/4,\\
+ 0&\ge F_c(s,d)+\Delta^2/4+5G+(4s+3d-1/2)\nu-7\nu^2/4 .
+\end{aligned}
+\]
+The two appearances use $(s,d)=(U,e+\ell)$ and $(U+e,\ell)$. Here $G$ is the corresponding additional contribution to the count, as defined in \source{Block59} and constrained by the lists in \source{BlockGains}. The two inequalities arise from the same labelled polygon. In particular the signed parameters and the lists cannot be chosen independently.
+
+\parthead{Two separate shifts}
+The forward count (2) leaves extra equalities at observers on the outside list. In the two orientations there are two shifts. For $0\le t\le1/25$ put
+\[
+ g_t(v)=(t-v)_+^2-(-v)_+^2,\qquad
+ J_t(q,e,\ell)=t(1-2c-\ell)-t^2-
+              \frac{g_t(c-x)+g_t(c-x+q+e)}{2}.
+\]
+The formal lemmas \code{single} and \code{both} in \source{Saved61} obtain the two contributions from the actual outside rows. With $m=1-2x$ and $Q=U-m-\nu$, their sum is at least $J_t(Q,e,\ell)-t(\rho+\nu)$. The proof retains the finite correction before applying the trial inequality.
+
+To see why separating the shifts can help, the difference relative to the common-shift comparison is
+\[
+ tq-\tfrac12\big(g_t(c-x)-g_t(c-x+q)\big)\ge0 \qquad(q\ge0).
+\]
+Indeed the derivative of $g_t$ lies in $[-2t,0]$. Here $c-x=-0.000062$, so dropping the second positive-part square in $g_t$ would change the calculation.
+
+\clearpage
+\sect{7}{The trial and the cover of the parameter space}
+The three coordinates of a box are $(e,\ell,z)$, where $z=(P_0-e)_+$ and $P_0$ is the additional normalized count called \code{Data.P} in \source{Trial59}. In particular $P_0\le e+z$. The formal reduction places these parameters in $[0,1/4]^3$.
+
+\parthead{A lower bound on the smaller block}
+Write $e_0,\ell_0,z_0$ for lower endpoints and $e_1,\ell_1,z_1$ for upper endpoints. Set $p=e_1+z_1$. For a trial $q$ write
+\[
+ A=(x-q)/4-p,\quad B=1/2-c-p,\quad \sigma=x-c-q/2.
+\]
+The convex expression in the free real variable $d$ is
+\[
+\begin{aligned}
+ C&=A+d+\sigma,\qquad D=B+d+\sigma,\\
+ \phi(d)&=20d^2+(A+d)_+^2+2(B+2d)_+^2
+             +\tfrac56 C_+^2+\tfrac32(D-C/6)_+^2.
+\end{aligned}
+\]
+For $0<q\le1/20$ and $0\le t\le1/25$ the implication certified by \code{Saved61.trial} is
+\[
+ \left(\forall d\in\R,\quad q(c-x/2+q/4)\le
+                      \phi(d)+J_t(q,e_0,\ell_1)\right)
+       \Longrightarrow \quad m+q+\nu<U.                   \tag{6}
+\]
+Its hypotheses include the geometric link and count data supplied in Section 6. The separate case $q=0$ uses the preliminary strict bounds. To check the universal premise in (6), replace each of the four positive-part squares by $2\lambda v-\lambda^2$ with its own $\lambda\ge0$. This is a lower bound for $v_+^2$ even at negative $v$. The resulting quadratic has leading coefficient 20, so its real minimum is computed by completing the square.
+
+\parthead{Why the finite terms matter}
+Put $u=m+q$, $w=u+e_0$, $\eta=\min(1/35,(x-w-\ell_0)/2)$. Equations (5) and (6) imply $\nu\le\eta$. The estimates in \source{Box61} use, for $h\ge0$,
+\[
+                 B'\nu-h\nu^2\ge\min(0,\eta(B'-h/35)).
+\]
+For a quadratic $v^2+av$ on $[l,L]$, a valid lower bound is the minimum of
+\[
+ l^2+al,\qquad L^2+aL,\qquad lL+a(l+L)/2 .
+\]
+Substitute $v=(1-s)l+sL$ and use the weights $(1-s)^2,s^2,2s(1-s)$ to verify it. These are the three coefficients used by \source{Formula61}. The corrections are kept for every $n$ in (1).
+
+\clearpage
+\sect{8}{Checking all real parameters}
+Each interior node bisects a coordinate, in cyclic order, at the exact midpoint. Both children contain the splitting plane. The terminal checks use integers with common coordinate scale $10^6\cdot 2^{24}$. The root is a closed box. Integer numerators represent the endpoints, with the axis of the next split stored in the box. A leaf has eight integer fields. Six encode a trial, four tangent parameters and the outside parameter. The last two control an imbalance and a further supporting inequality.
+
+\parthead{Two logically distinct checks}
+The executable predicate in \source{Cells61} accepts a leaf only if both \code{startTest} and \code{lastTest} succeed. The former verifies the trial step. The latter can discharge an empty feasible range or a strictly positive lower bound, or it can bound the absolute imbalance before testing the remaining signs. The soundness proof includes the conversions in \source{Weight61}, the bounds in \source{Box61} and the restrictions in \source{Extract61}. Thus a passing integer calculation entails the real comparisons used in the contradiction.
+
+The recursive check in \source{Cover61} passes each admissible point of the parent to a child containing it. The 64 source units containing the 3,083 smaller certified trees use \code{decide +kernel}. The 3,082 joins in \source{All61} give \code{allBoxes61}, a proof for the entire root. The implication from that proof to the impossibility of the long model is \code{Scale59.noLongModel} in \source{Closed61}. This supplies the remaining premise of \code{longImpossible}. The short case was already excluded. Thus the assumed upper bound on every row is impossible. Returning to the finite set and taking the ceiling proves Theorem 1. \hfill$\square$
+
+\parthead{Reconstruction by rational arithmetic}
+The independent checker \script{audit} constructs each box from its path and minimizes the trial quadratic over the reals. For a piecewise linear bound given by the maximum of affine functions it checks the endpoints and all interior pairwise intersection points. The resulting partition by the first successful test is shown below. The counts describe this checker, which can accept a box by a different test from the formal proof.
+
+\begin{center}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+Test & Leaves & Test & Leaves\\
+\midrule
+Empty range & 144 & Positive mass & 4,177\\
+Offset & 1 & Common inequality & 240\\
+Right side & 141,302 & Energy & 11,065\\
+\midrule
+Total & 156,929 & Maximum depth & 39\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full tree has 156,928 splits. Its volume check gives $1/64$. Completeness follows from the closed subdivisions, since a volume calculation alone could miss a boundary. The parser \script{compare} also checks the position and all eight fields of every leaf against the Lean sources.
+
+\clearpage
+\sect{9}{Reproducibility and scope}
+\parthead{Two statements}
+The theorem \code{Hull61.pinned} takes a finite set $S$ in the standard real Euclidean plane and the hypotheses $3\le |S|$ and
+\[
+             \forall a\in S,\quad a\notin\operatorname{conv}
+                                      (S\setminus\{a\}).
+\]
+Its conclusion counts the finite image of the distance map from $a$ after removing $a$. The theorem \code{Pinned41525.realBound} takes a cyclic labelling by $\operatorname{Fin}(n)$ with all increasing triples having determinants of the same strict sign. It compares the cardinality, cast to the reals, with $cn-1/2$. The two statements use $415250/1000000=1661/4000$.
+
+\parthead{Inspecting the proof}
+The \href{\repo/tree/v1.2}{Lean v1.2 archive} pins Lean 4.36.0 and Mathlib revision
+\par{\small\ttfamily fc4f59e577feb1a4956671bc04ac18aaaf8cd842.}\par
+Build \code{Solution} and import it to inspect both theorem types and their axiom dependencies. The only reported axioms are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The separate comparison target \code{Challenge} contains two deliberate placeholders. The completed solution does not import it. The proof checks the explicit integer witnesses by kernel reduction and requires no search program.
+
+The \href{\noteurl/tree/v1.4/verification/41525}{companion archive} supplies the certificate, exact checks and a regeneration script. From the preprint checkout, with the Lean checkout in a sibling directory, run
+\begin{flushleft}\small\ttfamily
+python3 -B verification/41525/replay.py -{}-lean ../erdos-982-lean
+\end{flushleft}
+Use Python 3.9 or later with assertions enabled. Add \code{-{}-regenerate} to rebuild the tree. As negative controls, the parser rejects a changed leaf parameter and an exchange of two child proofs. The independent calculations check the arithmetic. The formal source carries the reduction from the geometric hypotheses.
+
+\parthead{Context and disclosure}
+For the problem and earlier estimates see [1]. Related work includes the distinct-distance estimate of Nivasch, Pach, Pinchasi and Zerbib [2], and the uniform inequality $D>0.41n-1$ in the note [3]. Version 1.3 of this project [4] proved the coefficient $0.41508$. The increment is $17/100000$, or 0.017 percentage points. No claim of historical priority or peer review is made.
+
+Doruk Yüksel directed the investigation. OpenAI ChatGPT and Codex, including parallel agents, made substantial contributions to the mathematics, formalization, implementation, checks and writing. Independent scrutiny is welcome.
+
+{\small
+[1] \href{https://erdosproblems.ai/wiki/problems/distance_problems/E0982}{Erdős Problems, Problem 982, statement and references}.\par
+[2] G. Nivasch, J. Pach, R. Pinchasi and S. Zerbib. \href{https://arxiv.org/abs/1207.1266}{The number of distinct distances from a vertex of a convex polygon}. J. Comput. Geom. (2013).\par
+[3] Puniru. \href{https://github.com/Puniru01/erdos-982-note/blob/367255b5b1ded882e1b4fbfaae6600fba40fb9d3/01-General-Bounds/GeneralBounds.tex}{General bounds for Erdős problem 982}, research note, December 2026.\par
+[4] D. Yüksel. \href{\noteurl/releases/tag/v1.3}{Pinned distances in convex polygons through three contact points}, v1.3, December 2026.\par
+}
+\end{document}
